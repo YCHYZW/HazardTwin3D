@@ -1,0 +1,82 @@
+{
+  "schema_version": "2.0",
+  "name": "custom-assets",
+  "defaults": {
+    "profile": "custom",
+    "models": {
+      "generator": {
+        "model": "YOUR_MODEL",
+        "base_url": "http://localhost:8000/v1",
+        "api_key_env": null,
+        "json_mode": true,
+        "max_retries": 2
+      },
+      "auditor": {
+        "model": "YOUR_MODEL",
+        "base_url": "http://localhost:8000/v1",
+        "api_key_env": null,
+        "json_mode": true,
+        "max_retries": 2
+      }
+    },
+    "assets": {
+      "root": "./my_assets",
+      "include_builtin": true,
+      "discover": false,
+      "entries": [
+        {
+          "id": "my_table",
+          "path": "table.usda",
+          "category": "table",
+          "native_size_m": [
+            1.2,
+            0.8,
+            0.75
+          ],
+          "fixed_base": true
+        },
+        {
+          "id": "my_chair",
+          "path": "chair.glb",
+          "category": "chair",
+          "meters_per_unit": 1,
+          "fixed_base": true
+        }
+      ]
+    },
+    "rules": {
+      "schema_version": "1.0",
+      "constraints": [
+        {
+          "id": "table_exists",
+          "type": "object_count",
+          "selector": {
+            "category": "table"
+          },
+          "min": 1
+        }
+      ]
+    },
+    "engine": {
+      "max_revisions": 5,
+      "generation_attempts": 5,
+      "max_model_calls": 48,
+      "max_seconds": 2400
+    },
+    "render": true,
+    "prompts": {
+      "generator": "",
+      "auditor": ""
+    }
+  },
+  "scenes": [
+    {
+      "id": "custom_room",
+      "input": {
+        "text": "A room with one my_table and two my_chair objects on a floor.",
+        "prompt": "Use the provided custom assets; no robot.",
+        "image": "./images/custom_room.png"
+      }
+    }
+  ]
+}

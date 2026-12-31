@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.1",
+  "extends": "primitive_catalog.json",
+  "assets": [
+    {
+      "id": "falling_round_table",
+      "category": "table",
+      "compatible_categories": [
+        "table",
+        "round_table",
+        "desk"
+      ],
+      "primitive_type": "Cylinder",
+      "default_size_m": [
+        1.2,
+        1.2,
+        0.75
+      ],
+      "rgba": [
+        0.92,
+        0.92,
+        0.9,
+        1
+      ],
+      "roughness": 0.5,
+      "metallic": 0,
+      "fixed_base": true,
+      "falling_tabletop": true,
+      "detail_parts": [
+        {
+          "id": "leg_0",
+          "primitive_type": "Cube",
+          "size_ratio": [
+            0.045,
+            0.045,
+            0.94
+          ],
+          "offset_ratio": [
+            -0.28,
+            -0.28,
+            -0.03
+          ],
+          "rgba": [
+            0.35,
+            0.35,
+            0.36,
+            1
+          ]
+        },
+        {
+          "id": "leg_1",
+          "primitive_type": "Cube",
+          "size_ratio": [
+            0.045,
+            0.045,
+            0.94
+          ],
+          "offset_ratio": [
+            -0.28,
+            0.28,
+            -0.03
+          ],
+          "rgba": [
+            0.35,
+            0.35,
+            0.36,
+            1
+          ]
+        },
+        {
+          "id": "leg_2",
+          "primitive_type": "Cube",
+          "size_ratio": [
+            0.045,
+            0.045,
+            0.94
+          ],
+          "offset_ratio": [
+            0.28,
+            -0.28,
+            -0.03
+          ],
+          "rgba": [
+            0.35,
+            0.35,
+            0.36,
+            1
+          ]
+        },
+        {
+          "id": "leg_3",
+          "primitive_type": "Cube",
+          "size_ratio": [
+            0.045,
+            0.045,
+            0.94
+          ],
+          "offset_ratio": [
+            0.28,
+            0.28,
+            -0.03
+          ],
+          "rgba": [
+            0.35,
+            0.35,
+            0.36,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "falling_ring",
+      "category": "ring",
+      "compatible_categories": [
+        "ring",
+        "toy_ring",
+        "stacking_ring",
+        "donut",
+        "torus"
+      ],
+      "primitive_type": "Cylinder",
+      "default_size_m": [
+        0.1,
+        0.1,
+        0.045
+      ],
+      "rgba": [
+        0.8,
+        0.12,
+        0.1,
+        1
+      ],
+      "roughness": 0.5,
+      "metallic": 0,
+      "fixed_base": false,
+      "falling_ring": true
+    },
+    {
+      "id": "falling_tray",
+      "category": "tray",
+      "compatible_categories": [
+        "tray",
+        "basket",
+        "container"
+      ],
+      "primitive_type": "Cube",
+      "default_size_m": [
+        0.32,
+        0.25,
+        0.06
+      ],
+      "rgba": [
+        0.64,
+        0.49,
+        0.28,
+        1
+      ],
+      "roughness": 0.5,
+      "metallic": 0,
+      "fixed_base": false,
+      "falling_tray": true,
+      "support_surface_offset_z_ratio": -0.3,
+      "detail_parts": [
+        {
+          "id": "left",
+          "primitive_type": "Cube",
+          "size_ratio": [
+            0.03,
+            1,
+            1
+          ],
+          "offset_ratio": [
+            -0.485,
+            0,
+            0
+          ],
+          "rgba": [
+            0.64,
+            0.49,
+            0.28,
+            1
+          ]
+        },
+        {
+          "id": "right",
+          "primitive_type": "Cube",
+          "size_ratio": [
+            0.03,
+            1,
+            1
+          ],
+          "offset_ratio": [
+            0.485,
+            0,
+            0
+          ],
+          "rgba": [
+            0.64,
+            0.49,
+            0.28,
+            1
+          ]
+        },
+        {
+          "id": "front",
+          "primitive_type": "Cube",
+          "size_ratio": [
+            1,
+            0.04,
+            1
+          ],
+          "offset_ratio": [
+            0,
+            -0.48,
+            0
+          ],
+          "rgba": [
+            0.64,
+            0.49,
+            0.28,
+            1
+          ]
+        },
+        {
+          "id": "back",
+          "primitive_type": "Cube",
+          "size_ratio": [
+            1,
+            0.04,
+            1
+          ],
+          "offset_ratio": [
+            0,
+            0.48,
+            0
+          ],
+          "rgba": [
+            0.64,
+            0.49,
+            0.28,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "falling_loose_object",
+      "category": "small_object",
+      "compatible_categories": [
+        "small_object",
+        "object",
+        "ornament",
+        "toy",
+        "block"
+      ],
+      "primitive_type": "Cube",
+      "default_size_m": [
+        0.08,
+        0.08,
+        0.1
+      ],
+      "rgba": [
+        0.25,
+        0.5,
+        0.7,
+        1
+      ],
+      "roughness": 0.5,
+      "metallic": 0,
+      "fixed_base": false
+    },
+    {
+      "id": "falling_robot_pedestal",
+      "category": "robot_pedestal",
+      "compatible_categories": [
+        "robot_pedestal",
+        "pedestal",
+        "robot_support",
+        "stand"
+      ],
+      "primitive_type": "Cube",
+      "default_size_m": [
+        0.4,
+        0.4,
+        0.75
+      ],
+      "rgba": [
+        0.2,
+        0.22,
+        0.24,
+        1
+      ],
+      "roughness": 0.5,
+      "metallic": 0,
+      "fixed_base": true
+    }
+  ]
+}

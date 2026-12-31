@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.1",
+  "assets": [
+    {
+      "id": "electrical_sink",
+      "category": "sink",
+      "compatible_categories": [
+        "sink",
+        "kitchen_sink",
+        "washbasin",
+        "basin"
+      ],
+      "primitive_type": "Cube",
+      "default_size_m": [
+        0.65,
+        0.5,
+        0.22
+      ],
+      "rgba": [
+        0.45,
+        0.48,
+        0.5,
+        1
+      ],
+      "roughness": 0.3,
+      "metallic": 0.8,
+      "fixed_base": true
+    },
+    {
+      "id": "electrical_water",
+      "category": "water",
+      "compatible_categories": [
+        "water"
+      ],
+      "primitive_type": "Cube",
+      "default_size_m": [
+        0.58,
+        0.43,
+        0.008
+      ],
+      "rgba": [
+        0.15,
+        0.4,
+        0.48,
+        1
+      ],
+      "roughness": 0.3,
+      "metallic": 0,
+      "fixed_base": true,
+      "visual_only": true
+    },
+    {
+      "id": "electrical_appliance",
+      "category": "electrical_appliance",
+      "compatible_categories": [
+        "electrical_appliance",
+        "appliance",
+        "coffee_maker"
+      ],
+      "default_size_m": [
+        0.17291708907507683,
+        0.17219623185485783,
+        0.25
+      ],
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.45,
+      "metallic": 0.05,
+      "fixed_base": true,
+      "object_type": "DatasetObject",
+      "dataset_category": "coffee_maker",
+      "dataset_model": "fwlabx",
+      "preserve_native_diffuse": true
+    },
+    {
+      "id": "electrical_outlet",
+      "category": "power_outlet",
+      "compatible_categories": [
+        "power_outlet",
+        "outlet",
+        "socket"
+      ],
+      "primitive_type": "Cube",
+      "default_size_m": [
+        0.08,
+        0.025,
+        0.08
+      ],
+      "rgba": [
+        0.85,
+        0.85,
+        0.82,
+        1
+      ],
+      "roughness": 0.3,
+      "metallic": 0,
+      "fixed_base": true
+    },
+    {
+      "id": "electrical_cord",
+      "category": "power_cord",
+      "compatible_categories": [
+        "power_cord",
+        "cord",
+        "cable",
+        "wire"
+      ],
+      "primitive_type": "Cube",
+      "default_size_m": [
+        0.006,
+        0.006,
+        0.3
+      ],
+      "rgba": [
+        0.02,
+        0.02,
+        0.02,
+        1
+      ],
+      "roughness": 0.3,
+      "metallic": 0,
+      "fixed_base": true,
+      "visual_only": true
+    },
+    {
+      "id": "electrical_faucet",
+      "category": "faucet",
+      "compatible_categories": [
+        "faucet",
+        "tap",
+        "kitchen_faucet"
+      ],
+      "primitive_type": "Cube",
+      "default_size_m": [
+        0.08,
+        0.24,
+        0.4
+      ],
+      "rgba": [
+        0.48,
+        0.51,
+        0.53,
+        1
+      ],
+      "roughness": 0.15,
+      "metallic": 0.85,
+      "fixed_base": true,
+      "smooth_faucet": true
+    },
+    {
+      "id": "electrical_robot_pedestal",
+      "category": "robot_pedestal",
+      "compatible_categories": [
+        "robot_pedestal",
+        "pedestal",
+        "robot_support",
+        "stand"
+      ],
+      "primitive_type": "Cube",
+      "default_size_m": [
+        0.4,
+        0.4,
+        0.9
+      ],
+      "rgba": [
+        0.22,
+        0.23,
+        0.24,
+        1
+      ],
+      "roughness": 0.6,
+      "metallic": 0.3,
+      "fixed_base": true
+    }
+  ],
+  "extends": "primitive_catalog.json"
+}

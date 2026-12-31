@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generator local scene patch",
+  "type": "object",
+  "required": ["patch"],
+  "additionalProperties": false,
+  "properties": {
+    "patch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "objects": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "position_m": {"$ref": "#/$defs/vector3"},
+              "size_m": {"$ref": "#/$defs/vector3"},
+              "yaw_deg": {"type": "number"},
+              "appearance": {"type": "object"},
+              "relative_pose": {"type": "object"},
+              "asset_ref": {"type": "string"}
+            }
+          }
+        },
+        "camera": {"type": "object"},
+        "lighting": {"type": "object"},
+        "robot": {"type": "object"},
+        "relations_add": {"type": "array"},
+        "relations_remove": {"type": "array"},
+        "relation_assumptions": {"type": "array"},
+        "custom_assets_add": {"type": "array"},
+        "framing_priority": {"type": "array", "items": {"type": "string"}},
+        "observation": {"type": "object"}
+      }
+    }
+  },
+  "$defs": {"vector3": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}}
+}

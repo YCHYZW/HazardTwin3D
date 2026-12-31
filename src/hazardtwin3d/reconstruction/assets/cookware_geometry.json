@@ -1,0 +1,818 @@
+{
+  "version": 2,
+  "source": "Installed BEHAVIOR native fill-volume horizontal sections; 52% depth for shallow vessels, 76% for deep vessels; 8% radial margin; yvhmex excluded.",
+  "models": {
+    "frying_pan/aewpzn": {
+      "body_offset_xy": [
+        -0.09238649843009018,
+        0.0013214240597116407
+      ],
+      "oil_diameter_m": 0.1993887955402271,
+      "oil_radius_native_m": 0.12563776956857595,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.34507131773822003,
+      "cavity_center_native_m": [
+        0.032431912284339816,
+        -0.0015572112021799284,
+        0.008779416133350395
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.12624662316494017,
+          -0.15874379065880362,
+          -0.017220912407461375
+        ],
+        [
+          0.19196734630413026,
+          0.1577804671046934,
+          0.03277971940179203
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "frying_pan/cprjvq": {
+      "body_offset_xy": [
+        -0.07661079932018328,
+        -0.0006747116562082432
+      ],
+      "oil_diameter_m": 0.2016740564211948,
+      "oil_radius_native_m": 0.15240173469181692,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.37334638458610286,
+      "cavity_center_native_m": [
+        0.027859553970104242,
+        0.0006434945818195592,
+        0.012440096323728635
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.16260582099809362,
+          -0.18703606989276533,
+          -0.010960053766727373
+        ],
+        [
+          0.21673086394415186,
+          0.18721331016675613,
+          0.03404023486876495
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "frying_pan/hzspwg": {
+      "body_offset_xy": [
+        -0.10273810518204254,
+        -0.0011176160744412367
+      ],
+      "oil_diameter_m": 0.19066153135427422,
+      "oil_radius_native_m": 0.09859039136317053,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.4074582318260829,
+      "cavity_center_native_m": [
+        0.025779138441971064,
+        0.0011568319908856484,
+        0.008086203357945694
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.09903511148777078,
+          -0.12525926419746725,
+          -0.01011389411949326
+        ],
+        [
+          0.1511146451822274,
+          0.12588038409518276,
+          0.024886293337120113
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "frying_pan/jpzusm": {
+      "body_offset_xy": [
+        -0.08336251090496023,
+        0.0004695407816914848
+      ],
+      "oil_diameter_m": 0.20331212033803506,
+      "oil_radius_native_m": 0.10770765300507923,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.5070827491424705,
+      "cavity_center_native_m": [
+        0.017032512429438797,
+        -0.0003543031013679143,
+        0.011194058008966562
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.11234362667257969,
+          -0.12861909995061094,
+          -0.004409417627225465
+        ],
+        [
+          0.14795163744349082,
+          0.12898249669097694,
+          0.02559726628852843
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "frying_pan/mhndon": {
+      "body_offset_xy": [
+        -0.0830468166589516,
+        0.0005087142652324163
+      ],
+      "oil_diameter_m": 0.20449300641104418,
+      "oil_radius_native_m": 0.12650268139291426,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.446602077307668,
+      "cavity_center_native_m": [
+        0.02156086459407068,
+        -0.0006185261514484591,
+        0.012333334409836713
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.127673851717649,
+          -0.15202467046011492,
+          -0.0032667273465361996
+        ],
+        [
+          0.1724502868760247,
+          0.15086965360413984,
+          0.0267333914157194
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "frying_pan/sfbdjn": {
+      "body_offset_xy": [
+        -0.12306956818788858,
+        1.9785865480637673e-05
+      ],
+      "oil_diameter_m": 0.2111269709753332,
+      "oil_radius_native_m": 0.09941459405752094,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.2907911206172453,
+      "cavity_center_native_m": [
+        0.02109304133028924,
+        -2.3567049262845918e-05,
+        0.008285787429134849
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.0977813959747067,
+          -0.11855361846821566,
+          -0.0047142137331557254
+        ],
+        [
+          0.14100864638959365,
+          0.11834090750991644,
+          0.020285788502018454
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "frying_pan/snvhlz": {
+      "body_offset_xy": [
+        -0.09494878448491037,
+        0.0026391846443514855
+      ],
+      "oil_diameter_m": 0.19933489608967106,
+      "oil_radius_native_m": 0.12560447702421257,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.34195159019751087,
+      "cavity_center_native_m": [
+        0.035650557856478124,
+        -0.003248842601349819,
+        0.008471841934680955
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.12379666923567534,
+          -0.1591544303881154,
+          -0.01754457503174489
+        ],
+        [
+          0.19240010024026155,
+          0.15282657146526102,
+          0.03248699605753558
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "frying_pan/vycozd": {
+      "body_offset_xy": [
+        -0.1229681595828534,
+        0.001342844007424938
+      ],
+      "oil_diameter_m": 0.1943124069604547,
+      "oil_radius_native_m": 0.10077557778142625,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.14420202764809315,
+      "cavity_center_native_m": [
+        0.03310875651848297,
+        -0.001892742861568035,
+        0.001416364773635475
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.09341784357284766,
+          -0.12621190906020097,
+          -0.014183694464438956
+        ],
+        [
+          0.15785489440704126,
+          0.12429333717687552,
+          0.01581641945493495
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "wok/pobfpe": {
+      "body_offset_xy": [
+        0.10227572060992095,
+        -0.0025066496308138535
+      ],
+      "oil_diameter_m": 0.1453866539604741,
+      "oil_radius_native_m": 0.05889228971314365,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.5349621085289776,
+      "cavity_center_native_m": [
+        -0.02761035296605946,
+        0.004246452910263234,
+        0.01576987906180207
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.09593072390750024,
+          -0.06140293038298594,
+          -0.024730678360835867
+        ],
+        [
+          0.039814682243317634,
+          0.06979201485718534,
+          0.05315500899039094
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "saucepan/fsinsu": {
+      "body_offset_xy": [
+        0.08827281250284669,
+        -0.00111467490981076
+      ],
+      "oil_diameter_m": 0.21249224261121089,
+      "oil_radius_native_m": 0.07119331403520403,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.3480624822867749,
+      "cavity_center_native_m": [
+        -0.0097123908116548,
+        0.0007824962313988243,
+        0.007651004827510573
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.09501767664380889,
+          -0.08261992492573267,
+          -0.018349108689538762
+        ],
+        [
+          0.07340954240216435,
+          0.0835714990211418,
+          0.03165110961247919
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "saucepot/chjetk": {
+      "body_offset_xy": [
+        -0.0004116817374140219,
+        -0.0003375576641930379
+      ],
+      "oil_diameter_m": 0.2069371851378779,
+      "oil_radius_native_m": 0.11064188918637004,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.5338792492230297,
+      "cavity_center_native_m": [
+        0.00043606725770208715,
+        0.00044641259026682867,
+        0.01206117389891962
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.1328158418558978,
+          -0.13318254590950573,
+          -0.011340792541699396
+        ],
+        [
+          0.1322172542191602,
+          0.13369921802558338,
+          0.03366298907487564
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "saucepot/fbfmwt": {
+      "body_offset_xy": [
+        -0.14087562540956922,
+        -0.00012568590117913468
+      ],
+      "oil_diameter_m": 0.2099916664581347,
+      "oil_radius_native_m": 0.1025480950813606,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.4058899631596441,
+      "cavity_center_native_m": [
+        0.03755165655157759,
+        -0.0009306250548757056,
+        0.009007667504260158
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.08178733467376187,
+          -0.11872689535224179,
+          -0.036231196023514656
+        ],
+        [
+          0.1566605926090503,
+          0.11543631444371005,
+          0.050766618452975365
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "saucepot/kvgaar": {
+      "body_offset_xy": [
+        -0.14131667280172402,
+        -0.00029297842295572274
+      ],
+      "oil_diameter_m": 0.21553545210776018,
+      "oil_radius_native_m": 0.088340707117422,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.4171949191265599,
+      "cavity_center_native_m": [
+        0.03189590278428244,
+        0.00024508930822726704,
+        0.009009462404916707
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.06932954216224951,
+          -0.10140997751478142,
+          -0.029999634843127954
+        ],
+        [
+          0.13380945608212524,
+          0.10131488160368018,
+          0.045017859864650234
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "saucepot/obuxbe": {
+      "body_offset_xy": [
+        -0.191397764495903,
+        -0.0038056262619523915
+      ],
+      "oil_diameter_m": 0.175507235305298,
+      "oil_radius_native_m": 0.03935786862244723,
+      "fill_fraction": 0.76,
+      "oil_height_ratio": 0.6345471408436859,
+      "cavity_center_native_m": [
+        0.020718024467737708,
+        -0.002318425493802189,
+        0.026603179249951703
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.027474302153238206,
+          -0.05514512794351667,
+          -0.05215982376446382
+        ],
+        [
+          0.070752689195416,
+          0.05003684920930773,
+          0.05147570651766187
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "saucepot/ozrwwk": {
+      "body_offset_xy": [
+        -0.0001981982667847251,
+        0.0015830599282854743
+      ],
+      "oil_diameter_m": 0.204852930529725,
+      "oil_radius_native_m": 0.12513034660979214,
+      "fill_fraction": 0.76,
+      "oil_height_ratio": 0.7314261584959546,
+      "cavity_center_native_m": [
+        0.0010597811510249938,
+        -0.00148956680911283,
+        0.06877062064506853
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.1413092889644929,
+          -0.14223229857758923,
+          -0.07798063137288391
+        ],
+        [
+          0.14245155669667042,
+          0.1388180258624132,
+          0.11511312128231665
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "saucepot/pkfydm": {
+      "body_offset_xy": [
+        -0.14381670127919424,
+        -0.0005649988959132402
+      ],
+      "oil_diameter_m": 0.2088268214258518,
+      "oil_radius_native_m": 0.07695095687858435,
+      "fill_fraction": 0.76,
+      "oil_height_ratio": 0.4626486913628042,
+      "cavity_center_native_m": [
+        0.028009701990224158,
+        0.0007740195759220192,
+        0.02040017467268815
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.05903421392300423,
+          -0.08594989287357979,
+          -0.03660261917582641
+        ],
+        [
+          0.11553767273566429,
+          0.08736505103606529,
+          0.03840105694064011
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "saucepot/sthkfz": {
+      "body_offset_xy": [
+        -0.128107148216246,
+        0.000168646666501616
+      ],
+      "oil_diameter_m": 0.2012970756564704,
+      "oil_radius_native_m": 0.09748537640056025,
+      "fill_fraction": 0.76,
+      "oil_height_ratio": 0.5505562488182775,
+      "cavity_center_native_m": [
+        0.020951416145310764,
+        0.00011070519137917206,
+        0.04820886660544979
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.09160598983817136,
+          -0.11448418559218743,
+          -0.0779173691180457
+        ],
+        [
+          0.13353680873886287,
+          0.11451981814108958,
+          0.0880382042023431
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "saucepot/tfzijn": {
+      "body_offset_xy": [
+        -0.0020581062196426848,
+        -0.002062537999037463
+      ],
+      "oil_diameter_m": 0.2013732893740072,
+      "oil_radius_native_m": 0.09673108492525206,
+      "fill_fraction": 0.76,
+      "oil_height_ratio": 0.720765822056396,
+      "cavity_center_native_m": [
+        0.002579953349315267,
+        0.0013442156672519717,
+        0.051928524888103206
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.10737809584957914,
+          -0.10713570050411292,
+          -0.0617478971617893
+        ],
+        [
+          0.11188567475265376,
+          0.11021896966285638,
+          0.08782634237754294
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "saucepot/urqzec": {
+      "body_offset_xy": [
+        -0.1438954207932334,
+        -0.0006876768882490223
+      ],
+      "oil_diameter_m": 0.2056942592391282,
+      "oil_radius_native_m": 0.07946347806180576,
+      "fill_fraction": 0.76,
+      "oil_height_ratio": 0.4656046828546079,
+      "cavity_center_native_m": [
+        0.029534830056304168,
+        0.0007532817961983518,
+        0.022171674950951396
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.06203363469614942,
+          -0.09063671818118557,
+          -0.03482833467519897
+        ],
+        [
+          0.12144305178151171,
+          0.09199194321293369,
+          0.04017167799078836
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "saucepot/uvzmss": {
+      "body_offset_xy": [
+        0.00015010861093709297,
+        0.0009216942756432704
+      ],
+      "oil_diameter_m": 0.219700720882721,
+      "oil_radius_native_m": 0.0905553809592898,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.5410936284386018,
+      "cavity_center_native_m": [
+        -0.00010876026993509452,
+        -0.0006677415753745392,
+        0.015312336118944114
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.10408060055285251,
+          -0.10332073439109735,
+          -0.03149825281277763
+        ],
+        [
+          0.10435414511651242,
+          0.10193153436278068,
+          0.05852211051745648
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "saucepot/vqtkwq": {
+      "body_offset_xy": [
+        0.0009680523977033193,
+        0.002170571544878879
+      ],
+      "oil_diameter_m": 0.20730145392911356,
+      "oil_radius_native_m": 0.11026880320014933,
+      "fill_fraction": 0.76,
+      "oil_height_ratio": 0.7206043864859079,
+      "cavity_center_native_m": [
+        -0.0004630137369010176,
+        -0.0006547222704841801,
+        0.05486704192893534
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.12536820641560809,
+          -0.12588895064544658,
+          -0.06160899308414525
+        ],
+        [
+          0.12475165107088237,
+          0.12503896698618178,
+          0.09164894772253973
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "saucepot/wfryvm": {
+      "body_offset_xy": [
+        -0.00014311513935636927,
+        -0.0004704299188933858
+      ],
+      "oil_diameter_m": 0.20988635639763067,
+      "oil_radius_native_m": 0.11395452076832514,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.5918323913550237,
+      "cavity_center_native_m": [
+        0.00030047417084379247,
+        0.00022838135159769513,
+        0.021834087257188342
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.13168038812078553,
+          -0.1326660014726606,
+          -0.02496704589863441
+        ],
+        [
+          0.1318592022242271,
+          0.12897758707027762,
+          0.06503513324717858
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "stockpot/azoiaq": {
+      "body_offset_xy": [
+        -0.0009449731612349176,
+        -7.697213580836144e-07
+      ],
+      "oil_diameter_m": 0.21136079487878953,
+      "oil_radius_native_m": 0.10204860728277663,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.49188254852191365,
+      "cavity_center_native_m": [
+        0.0009126301512485113,
+        -1.2339697534058391e-06,
+        7.97055669563701e-06
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.11467551527200026,
+          -0.11495480173584838,
+          -0.054081508713568205
+        ],
+        [
+          0.11649142062388762,
+          0.1150039262199698,
+          0.049936720652323796
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "stockpot/dcleem": {
+      "body_offset_xy": [
+        0.00014078861560090059,
+        0.0007707758485421862
+      ],
+      "oil_diameter_m": 0.21198448406485595,
+      "oil_radius_native_m": 0.1181162452202401,
+      "fill_fraction": 0.76,
+      "oil_height_ratio": 0.7313015549836843,
+      "cavity_center_native_m": [
+        -0.00020963588564690272,
+        -0.00041647810671568974,
+        0.058374704448827044
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.1329152345153659,
+          -0.13211536822554493,
+          -0.06143958535944627
+        ],
+        [
+          0.13272932372494495,
+          0.13094659440693324,
+          0.09621079596722915
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "stockpot/fuzmdd": {
+      "body_offset_xy": [
+        0.001131101418135888,
+        -0.0015337436418107493
+      ],
+      "oil_diameter_m": 0.20393159988003978,
+      "oil_radius_native_m": 0.0725295738858293,
+      "fill_fraction": 0.76,
+      "oil_height_ratio": 0.724519751313727,
+      "cavity_center_native_m": [
+        -0.0009112833642508852,
+        0.0008577890904237773,
+        0.04638939150492462
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.08237252532127837,
+          -0.08156352306948955,
+          -0.058819944775898136
+        ],
+        [
+          0.08064469806616481,
+          0.0835476212679005,
+          0.07961339243571075
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "stockpot/grrcna": {
+      "body_offset_xy": [
+        0.0004340585805313667,
+        -0.001567434827184909
+      ],
+      "oil_diameter_m": 0.20996747077230804,
+      "oil_radius_native_m": 0.11399851308738287,
+      "fill_fraction": 0.76,
+      "oil_height_ratio": 0.7195831286798143,
+      "cavity_center_native_m": [
+        -0.00046033944767442936,
+        0.001313438033104554,
+        0.05449423627269638
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.12699587891455977,
+          -0.12785349872784035,
+          -0.06582335396396743
+        ],
+        [
+          0.12541935337382348,
+          0.1279240169153244,
+          0.09248926476848496
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "stockpot/gxiqbw": {
+      "body_offset_xy": [
+        -0.0003549238951886403,
+        -0.0004898030178244412
+      ],
+      "oil_diameter_m": 0.21886382051263506,
+      "oil_radius_native_m": 0.11827691915028285,
+      "fill_fraction": 0.76,
+      "oil_height_ratio": 0.7049391315868682,
+      "cavity_center_native_m": [
+        0.00038595508531935607,
+        0.0005969226854396215,
+        0.07527977662495858
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.13664977222812258,
+          -0.1291065578863897,
+          -0.10105131061654449
+        ],
+        [
+          0.13723301243301478,
+          0.13071733065387825,
+          0.13096327785911743
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "stockpot/lfnbhc": {
+      "body_offset_xy": [
+        -0.0024111872671115733,
+        -0.0006245594489915343
+      ],
+      "oil_diameter_m": 0.2090026047269901,
+      "oil_radius_native_m": 0.13317537798027532,
+      "fill_fraction": 0.52,
+      "oil_height_ratio": 0.5438937571355438,
+      "cavity_center_native_m": [
+        0.0030153328039507904,
+        0.0008231808765247206,
+        0.0231627120159498
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.14563469639068405,
+          -0.14971982692272512,
+          -0.05682972594299285
+        ],
+        [
+          0.15026942453426173,
+          0.15244273091762217,
+          0.09700188551651223
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    },
+    "stockpot/oshwps": {
+      "body_offset_xy": [
+        2.4745052292784494e-05,
+        0.0005544720936004401
+      ],
+      "oil_diameter_m": 0.20931393096862155,
+      "oil_radius_native_m": 0.1368882721751277,
+      "fill_fraction": 0.76,
+      "oil_height_ratio": 0.5639433902628024,
+      "cavity_center_native_m": [
+        -3.4081934463733865e-05,
+        -0.0007207629799485665,
+        0.0425563417739383
+      ],
+      "cavity_bounds_native_m": [
+        [
+          -0.16249475585367357,
+          -0.1618038754079949,
+          -0.06618801452284995
+        ],
+        [
+          0.16240005014707126,
+          0.16181306665149364,
+          0.07689666481502933
+        ]
+      ],
+      "calibration": "native_fill_volume_horizontal_section_v1"
+    }
+  }
+}

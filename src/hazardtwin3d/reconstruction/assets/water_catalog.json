@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.1",
+  "extends": "electrical_catalog.json",
+  "assets": [
+    {
+      "id": "water_faucet",
+      "category": "faucet",
+      "compatible_categories": [
+        "faucet",
+        "tap",
+        "kitchen_faucet"
+      ],
+      "primitive_type": "Cube",
+      "default_size_m": [
+        0.08,
+        0.24,
+        0.4
+      ],
+      "rgba": [
+        0.48,
+        0.51,
+        0.53,
+        1
+      ],
+      "roughness": 0.15,
+      "metallic": 0.85,
+      "fixed_base": true,
+      "smooth_faucet": true,
+      "water_control_geometry": "gooseneck_v1"
+    }
+  ]
+}

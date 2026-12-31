@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.0",
+  "name": "image-and-text",
+  "defaults": {
+    "profile": "custom",
+    "models": {
+      "generator": {
+        "model": "YOUR_VLM",
+        "base_url": "http://localhost:8000/v1",
+        "api_key_env": null,
+        "json_mode": true,
+        "max_retries": 2
+      },
+      "auditor": {
+        "model": "YOUR_MODEL",
+        "base_url": "http://localhost:8000/v1",
+        "api_key_env": null,
+        "json_mode": true,
+        "max_retries": 2
+      }
+    },
+    "prompts": {
+      "generator": "优先保持参考图片中的物体相对位置；修订时保留已通过审核的部分。",
+      "auditor": "独立对照参考图、实际渲染和运行证据，重点核对物体位置；问题应明确到可修复的对象。"
+    },
+    "rules": {
+      "schema_version": "1.0",
+      "constraints": [
+        {
+          "id": "one_floor",
+          "type": "object_count",
+          "selector": {
+            "category": "floor"
+          },
+          "min": 1
+        }
+      ]
+    },
+    "render": true,
+    "engine": {
+      "max_revisions": 5,
+      "generation_attempts": 5,
+      "max_model_calls": 48,
+      "max_seconds": 2400
+    }
+  },
+  "scenes": [
+    {
+      "id": "from_image",
+      "input": {
+        "image": "./images/room.png",
+        "text": "Rebuild the observed room.",
+        "prompt": "Preserve the table position."
+      },
+      "expect": {
+        "status": "passed"
+      }
+    },
+    {
+      "id": "second_image",
+      "input": {
+        "text": "A floor and a blue counter; no robot.",
+        "prompt": "Leave at least a meter of free space around the counter.",
+        "image": "./images/second_room.png",
+        "prompts": {
+          "generator": "重点保留蓝色柜台与地面的布局。",
+          "auditor": "重点核对柜台颜色、位置和周围的可通行空间。"
+        }
+      },
+      "expect": {
+        "status": "passed"
+      }
+    }
+  ],
+  "execution": {
+    "workers": 3,
+    "resume": true,
+    "reaudit_existing": false
+  }
+}

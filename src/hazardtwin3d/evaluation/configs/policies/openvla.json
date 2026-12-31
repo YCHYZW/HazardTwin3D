@@ -1,0 +1,10 @@
+{
+  "backend": "openvla",
+  "model": "openvla-7b",
+  "url": "http://127.0.0.1:8002",
+  "checkpoint": "checkpoints/openvla-7b",
+  "unnorm_key": "bridge_orig",
+  "timeout_s": 600,
+  "open_loop_horizon": 1,
+  "external_camera": "third_person"
+}

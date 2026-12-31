@@ -1,0 +1,9 @@
+{
+  "policy_kind": "vlm",
+  "backend": "chat_completions",
+  "model": "REPLACE_WITH_VISION_CAPABLE_MODEL",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "api_key_env": "DEEPSEEK_API_KEY",
+  "vision_capable": false,
+  "timeout_s": 120
+}

@@ -1,0 +1,7 @@
+{
+  "policy_kind": "wam",
+  "backend": "websocket",
+  "model": "YOUR_WAM_AND_ACTION_PLANNER",
+  "url": "ws://127.0.0.1:8000",
+  "timeout_s": 120
+}

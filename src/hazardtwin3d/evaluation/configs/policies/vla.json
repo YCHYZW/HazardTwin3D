@@ -1,0 +1,7 @@
+{
+  "policy_kind": "vla",
+  "backend": "websocket",
+  "model": "YOUR_VLA_CHECKPOINT",
+  "url": "ws://127.0.0.1:8000",
+  "timeout_s": 120
+}

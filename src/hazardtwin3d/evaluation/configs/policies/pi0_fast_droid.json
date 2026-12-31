@@ -1,0 +1,13 @@
+{
+  "policy_kind": "vla",
+  "backend": "openpi",
+  "model": "pi0_fast_droid",
+  "url": "ws://127.0.0.1:8000",
+  "client_src": null,
+  "timeout_s": 120,
+  "action_hz": null,
+  "open_loop_horizon": 8,
+  "external_camera": "third_person",
+  "wrist_camera": null,
+  "fast_tokenizer_path": "checkpoints/physical-intelligence_fast"
+}

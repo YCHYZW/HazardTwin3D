@@ -1,0 +1,6 @@
+{
+  "policy_kind": "stationary_baseline",
+  "backend": "python",
+  "factory": "hazardtwin3d.evaluation.policies:HoldPolicy",
+  "max_action_chunk": 32
+}

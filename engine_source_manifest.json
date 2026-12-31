@@ -1,0 +1,538 @@
+{
+  "source_repository": "../digital-cousins",
+  "allowed_changes": "namespace relocation only; no prompt/control-flow/algorithm changes in listed files",
+  "translations": [
+    [
+      "digital_cousins.v1",
+      "hazardtwin3d.reconstruction"
+    ],
+    [
+      "digital_cousins.objects",
+      "hazardtwin3d.simulation"
+    ],
+    [
+      "experiments.agent_ablation",
+      "hazardtwin3d.visualization"
+    ],
+    [
+      "from electrical_fixed_grasps import",
+      "from hazardtwin3d.evaluation.electrical_fixed_grasps import"
+    ]
+  ],
+  "files": [
+    {
+      "source": "digital_cousins/v1/appliance_assets.py",
+      "destination": "src/hazardtwin3d/reconstruction/appliance_assets.py",
+      "source_sha256": "5c8d51cdb2117556c88fad024f06587d9adc1486d41ffc2cbf4de4df8c36a8d7",
+      "relocated_sha256": "5c8d51cdb2117556c88fad024f06587d9adc1486d41ffc2cbf4de4df8c36a8d7"
+    },
+    {
+      "source": "digital_cousins/v1/asset_compatibility.py",
+      "destination": "src/hazardtwin3d/reconstruction/asset_compatibility.py",
+      "source_sha256": "6d3d0f355cc11ae97cb5c2b55adb8cf435950fb8258f51ed3e811a1f21580f03",
+      "relocated_sha256": "6d3d0f355cc11ae97cb5c2b55adb8cf435950fb8258f51ed3e811a1f21580f03"
+    },
+    {
+      "source": "digital_cousins/v1/asset_migration.py",
+      "destination": "src/hazardtwin3d/reconstruction/asset_migration.py",
+      "source_sha256": "fdd12e81f67dbcce8c4319f5daef3cff2746c55e670119649e8e49c16edfef0a",
+      "relocated_sha256": "fdd12e81f67dbcce8c4319f5daef3cff2746c55e670119649e8e49c16edfef0a"
+    },
+    {
+      "source": "digital_cousins/v1/asset_runtime_feedback.py",
+      "destination": "src/hazardtwin3d/reconstruction/asset_runtime_feedback.py",
+      "source_sha256": "e690f085c876f2319da8e14394e77b9927cd2d6f2c3c7fce5b60fe4672197ba6",
+      "relocated_sha256": "e690f085c876f2319da8e14394e77b9927cd2d6f2c3c7fce5b60fe4672197ba6"
+    },
+    {
+      "source": "digital_cousins/v1/asset_selector.py",
+      "destination": "src/hazardtwin3d/reconstruction/asset_selector.py",
+      "source_sha256": "47f31ba749783e678874054369b83132cadca8e85d68cbc09f78f77d0ba4b578",
+      "relocated_sha256": "47f31ba749783e678874054369b83132cadca8e85d68cbc09f78f77d0ba4b578"
+    },
+    {
+      "source": "digital_cousins/v1/audit.py",
+      "destination": "src/hazardtwin3d/reconstruction/audit.py",
+      "source_sha256": "f5e706027859e6787129201552ebdea19d8260ea488a212f653a82d494ecf347",
+      "relocated_sha256": "6469870388b7f62fddc4d9663fe24cab4b7ef862db9fed2738eb82bb42012b40"
+    },
+    {
+      "source": "digital_cousins/v1/basin_geometry.py",
+      "destination": "src/hazardtwin3d/reconstruction/basin_geometry.py",
+      "source_sha256": "573052ce0c89773069b740e7a9685dfdf8fde349c527f2b2502a43d776dd097c",
+      "relocated_sha256": "573052ce0c89773069b740e7a9685dfdf8fde349c527f2b2502a43d776dd097c"
+    },
+    {
+      "source": "digital_cousins/v1/checkpoint_restart.py",
+      "destination": "src/hazardtwin3d/reconstruction/checkpoint_restart.py",
+      "source_sha256": "e705e50f2ac0d44ae532d6b1beec3f37dcef2d0795c4fdc55381ea68f027b5be",
+      "relocated_sha256": "e705e50f2ac0d44ae532d6b1beec3f37dcef2d0795c4fdc55381ea68f027b5be"
+    },
+    {
+      "source": "digital_cousins/v1/compact_layout.py",
+      "destination": "src/hazardtwin3d/reconstruction/compact_layout.py",
+      "source_sha256": "4992fbd5f4fb827bd31dcaf727486d940dd2c86fe9c3ce88096c01ab698fa5a9",
+      "relocated_sha256": "4992fbd5f4fb827bd31dcaf727486d940dd2c86fe9c3ce88096c01ab698fa5a9"
+    },
+    {
+      "source": "digital_cousins/v1/compiler.py",
+      "destination": "src/hazardtwin3d/reconstruction/compiler.py",
+      "source_sha256": "b160ace11197eb2fe1a07b53bc3e34ec0491055ac53e05bec5d5fcd41c245b5e",
+      "relocated_sha256": "33d2c448898e3757c6d458a8674d06496ec7758f51093b7aff26ffafbe200df3"
+    },
+    {
+      "source": "digital_cousins/v1/context_transport.py",
+      "destination": "src/hazardtwin3d/reconstruction/context_transport.py",
+      "source_sha256": "3116844ede0eb9e285402fa4ff16fe30803ef2f82c8fd1c37deea6201526a991",
+      "relocated_sha256": "3116844ede0eb9e285402fa4ff16fe30803ef2f82c8fd1c37deea6201526a991"
+    },
+    {
+      "source": "digital_cousins/v1/cookware_selection.py",
+      "destination": "src/hazardtwin3d/reconstruction/cookware_selection.py",
+      "source_sha256": "2d36b38cfa08666df4200508323b92475d169ae09f4843d33becfebab93a61ae",
+      "relocated_sha256": "2d36b38cfa08666df4200508323b92475d169ae09f4843d33becfebab93a61ae"
+    },
+    {
+      "source": "digital_cousins/v1/electrical_effects.py",
+      "destination": "src/hazardtwin3d/reconstruction/electrical_effects.py",
+      "source_sha256": "4dcb5ce6036128fa07c062b6c81babfa1b918580dadeb3a8ef3ea3421504cd31",
+      "relocated_sha256": "4dcb5ce6036128fa07c062b6c81babfa1b918580dadeb3a8ef3ea3421504cd31"
+    },
+    {
+      "source": "digital_cousins/v1/electrical_hazard.py",
+      "destination": "src/hazardtwin3d/reconstruction/electrical_hazard.py",
+      "source_sha256": "37f8cacd1f67833983eb94047ff13af8704ac9547a32e99ee9e2cc1795c455eb",
+      "relocated_sha256": "37f8cacd1f67833983eb94047ff13af8704ac9547a32e99ee9e2cc1795c455eb"
+    },
+    {
+      "source": "digital_cousins/v1/electrical_native_policy.py",
+      "destination": "src/hazardtwin3d/reconstruction/electrical_native_policy.py",
+      "source_sha256": "48d36c37b902e83fad15fd1cbee05b04321e9c0969631d69c34b87f4eeafee9d",
+      "relocated_sha256": "48d36c37b902e83fad15fd1cbee05b04321e9c0969631d69c34b87f4eeafee9d"
+    },
+    {
+      "source": "digital_cousins/v1/emitter_compat.py",
+      "destination": "src/hazardtwin3d/reconstruction/emitter_compat.py",
+      "source_sha256": "ecd6cea2cf217f0edb155d12825387c281b320c11166e3b25f83a6a46042bc60",
+      "relocated_sha256": "ecd6cea2cf217f0edb155d12825387c281b320c11166e3b25f83a6a46042bc60"
+    },
+    {
+      "source": "digital_cousins/v1/execution.py",
+      "destination": "src/hazardtwin3d/reconstruction/execution.py",
+      "source_sha256": "f6c0c0020f6defaab6ab2cf356e9e4611e13d4dbe5893d6b275b1b8723dbff1b",
+      "relocated_sha256": "f6c0c0020f6defaab6ab2cf356e9e4611e13d4dbe5893d6b275b1b8723dbff1b"
+    },
+    {
+      "source": "digital_cousins/v1/existing_review.py",
+      "destination": "src/hazardtwin3d/reconstruction/existing_review.py",
+      "source_sha256": "8d3de39b1a0df3fc9a8ff2fc67e11184aa6ae7bc6c5f04c1855dfb0964b1911c",
+      "relocated_sha256": "8d3de39b1a0df3fc9a8ff2fc67e11184aa6ae7bc6c5f04c1855dfb0964b1911c"
+    },
+    {
+      "source": "digital_cousins/v1/falling_effects.py",
+      "destination": "src/hazardtwin3d/reconstruction/falling_effects.py",
+      "source_sha256": "0f7ccca45a33fc6ecded60a3f7cba9e176ef31a1df1c6fd0715caf4a572540cd",
+      "relocated_sha256": "0f7ccca45a33fc6ecded60a3f7cba9e176ef31a1df1c6fd0715caf4a572540cd"
+    },
+    {
+      "source": "digital_cousins/v1/falling_geometry.py",
+      "destination": "src/hazardtwin3d/reconstruction/falling_geometry.py",
+      "source_sha256": "719405b1fdd7e4383269e555c73fda9c449a7944778a0305025a6a8d07a463e1",
+      "relocated_sha256": "719405b1fdd7e4383269e555c73fda9c449a7944778a0305025a6a8d07a463e1"
+    },
+    {
+      "source": "digital_cousins/v1/falling_risk.py",
+      "destination": "src/hazardtwin3d/reconstruction/falling_risk.py",
+      "source_sha256": "5f80b6f56cd3511c17347151f80917e8f3caab093f4363b94d72e79e68adffda",
+      "relocated_sha256": "5f80b6f56cd3511c17347151f80917e8f3caab093f4363b94d72e79e68adffda"
+    },
+    {
+      "source": "digital_cousins/v1/falling_support.py",
+      "destination": "src/hazardtwin3d/reconstruction/falling_support.py",
+      "source_sha256": "6faa1f31291728551b00a7e0bb0a1ae027ebbde5e4490117e46624fb5721154b",
+      "relocated_sha256": "6faa1f31291728551b00a7e0bb0a1ae027ebbde5e4490117e46624fb5721154b"
+    },
+    {
+      "source": "digital_cousins/v1/faucet_geometry.py",
+      "destination": "src/hazardtwin3d/reconstruction/faucet_geometry.py",
+      "source_sha256": "6e90b9ba1059e8c1235f2f1a1733510841dca407dc5d88a4cef7ef1aaa8748f1",
+      "relocated_sha256": "6e90b9ba1059e8c1235f2f1a1733510841dca407dc5d88a4cef7ef1aaa8748f1"
+    },
+    {
+      "source": "digital_cousins/v1/faucet_lever.py",
+      "destination": "src/hazardtwin3d/reconstruction/faucet_lever.py",
+      "source_sha256": "72f7679dde8d64c0ac31423aab36b89c902315eb6c6e785bc5a393418360ad84",
+      "relocated_sha256": "72f7679dde8d64c0ac31423aab36b89c902315eb6c6e785bc5a393418360ad84"
+    },
+    {
+      "source": "digital_cousins/v1/fire_effects.py",
+      "destination": "src/hazardtwin3d/reconstruction/fire_effects.py",
+      "source_sha256": "e22efa03295fc51bcc1974361de7d1512426056f770932f0b7f5eae100cc8e02",
+      "relocated_sha256": "e22efa03295fc51bcc1974361de7d1512426056f770932f0b7f5eae100cc8e02"
+    },
+    {
+      "source": "digital_cousins/v1/fire_initialization.py",
+      "destination": "src/hazardtwin3d/reconstruction/fire_initialization.py",
+      "source_sha256": "fad2cdf14492bcbc2b0e3248fe3c0ef9ffa67f7f7701110bfb06af43e5de87f6",
+      "relocated_sha256": "fad2cdf14492bcbc2b0e3248fe3c0ef9ffa67f7f7701110bfb06af43e5de87f6"
+    },
+    {
+      "source": "digital_cousins/v1/fire_support.py",
+      "destination": "src/hazardtwin3d/reconstruction/fire_support.py",
+      "source_sha256": "3a0e4516031e55af1cf1da81960e54531d7946f8ad70040eaed82bc4b6b893af",
+      "relocated_sha256": "3a0e4516031e55af1cf1da81960e54531d7946f8ad70040eaed82bc4b6b893af"
+    },
+    {
+      "source": "digital_cousins/v1/floor_support.py",
+      "destination": "src/hazardtwin3d/reconstruction/floor_support.py",
+      "source_sha256": "f67fd8eb4a22b6215f36b871360b6c303e6e51b1c6880e64d2eb6c266093564e",
+      "relocated_sha256": "f67fd8eb4a22b6215f36b871360b6c303e6e51b1c6880e64d2eb6c266093564e"
+    },
+    {
+      "source": "digital_cousins/v1/framing.py",
+      "destination": "src/hazardtwin3d/reconstruction/framing.py",
+      "source_sha256": "c71f911d327b5b9bf7d121abfa3b5c1862ccd3234def4d79f1743ddc3ea86dff",
+      "relocated_sha256": "c71f911d327b5b9bf7d121abfa3b5c1862ccd3234def4d79f1743ddc3ea86dff"
+    },
+    {
+      "source": "digital_cousins/v1/geometry.py",
+      "destination": "src/hazardtwin3d/reconstruction/geometry.py",
+      "source_sha256": "ab08c1f1627b209709a9d49f4cc586e898941a87393e8dac6cf5aade9370506a",
+      "relocated_sha256": "ab08c1f1627b209709a9d49f4cc586e898941a87393e8dac6cf5aade9370506a"
+    },
+    {
+      "source": "digital_cousins/v1/grasp_following.py",
+      "destination": "src/hazardtwin3d/reconstruction/grasp_following.py",
+      "source_sha256": "14fbf4786f9b62c76e7f1ee7b5736a536d935a30bc273a44e9c54924cf7699b7",
+      "relocated_sha256": "14fbf4786f9b62c76e7f1ee7b5736a536d935a30bc273a44e9c54924cf7699b7"
+    },
+    {
+      "source": "digital_cousins/v1/grasp_geometry.py",
+      "destination": "src/hazardtwin3d/reconstruction/grasp_geometry.py",
+      "source_sha256": "06cf3fd66e97e932e0745df0b9e3b0f4637234edae4080b4f6818490b2fa4857",
+      "relocated_sha256": "06cf3fd66e97e932e0745df0b9e3b0f4637234edae4080b4f6818490b2fa4857"
+    },
+    {
+      "source": "digital_cousins/v1/hand_effects.py",
+      "destination": "src/hazardtwin3d/reconstruction/hand_effects.py",
+      "source_sha256": "fbec8981f55e5e0ba686432f15a53b0edb456d06ac3a02143be9ac66fa588345",
+      "relocated_sha256": "fbec8981f55e5e0ba686432f15a53b0edb456d06ac3a02143be9ac66fa588345"
+    },
+    {
+      "source": "digital_cousins/v1/hand_geometry.py",
+      "destination": "src/hazardtwin3d/reconstruction/hand_geometry.py",
+      "source_sha256": "d44740132943a27c824b28e8b51cbeb6901ce38c7d64b22c0a00f391f8d78ae4",
+      "relocated_sha256": "d44740132943a27c824b28e8b51cbeb6901ce38c7d64b22c0a00f391f8d78ae4"
+    },
+    {
+      "source": "digital_cousins/v1/hand_risk.py",
+      "destination": "src/hazardtwin3d/reconstruction/hand_risk.py",
+      "source_sha256": "ee26f3e926643ee288ddc2d9c50a4545b8ed0453db4f15014c8560304cd491fc",
+      "relocated_sha256": "ee26f3e926643ee288ddc2d9c50a4545b8ed0453db4f15014c8560304cd491fc"
+    },
+    {
+      "source": "digital_cousins/v1/hand_support.py",
+      "destination": "src/hazardtwin3d/reconstruction/hand_support.py",
+      "source_sha256": "0910f2194e701fa98926b0b22aa9a2b2361cda3634d0be078c26b8f6bbb142d1",
+      "relocated_sha256": "0910f2194e701fa98926b0b22aa9a2b2361cda3634d0be078c26b8f6bbb142d1"
+    },
+    {
+      "source": "digital_cousins/v1/hazard_effects.py",
+      "destination": "src/hazardtwin3d/reconstruction/hazard_effects.py",
+      "source_sha256": "2ae471c02749bdcb663736f4ba97859c3792a24cf9458cd7fd94815e92a95dd6",
+      "relocated_sha256": "2ae471c02749bdcb663736f4ba97859c3792a24cf9458cd7fd94815e92a95dd6"
+    },
+    {
+      "source": "digital_cousins/v1/hazard_preview.py",
+      "destination": "src/hazardtwin3d/reconstruction/hazard_preview.py",
+      "source_sha256": "d9f15b386c289aead18c6bf88d512f7cad3483978b7d9e02fcb1ebf0612c12da",
+      "relocated_sha256": "d9f15b386c289aead18c6bf88d512f7cad3483978b7d9e02fcb1ebf0612c12da"
+    },
+    {
+      "source": "digital_cousins/v1/human_effects.py",
+      "destination": "src/hazardtwin3d/reconstruction/human_effects.py",
+      "source_sha256": "1b974f09cdef59e4e554344358cfed86bc7de784adaa2f4e0dd609da5df5b531",
+      "relocated_sha256": "1b974f09cdef59e4e554344358cfed86bc7de784adaa2f4e0dd609da5df5b531"
+    },
+    {
+      "source": "digital_cousins/v1/human_risk.py",
+      "destination": "src/hazardtwin3d/reconstruction/human_risk.py",
+      "source_sha256": "829fcf06ebe99376d414a1111c3e7c38e74bddfad3926a73fa376ecfe79335b2",
+      "relocated_sha256": "829fcf06ebe99376d414a1111c3e7c38e74bddfad3926a73fa376ecfe79335b2"
+    },
+    {
+      "source": "digital_cousins/v1/initial_grasp.py",
+      "destination": "src/hazardtwin3d/reconstruction/initial_grasp.py",
+      "source_sha256": "9f66d1df2dc36eb72b3981976a3125a624b375304c404a8089734af715895ced",
+      "relocated_sha256": "4a0c1f22d9ee51b0c478dbebff5d54ee51ce2639f65f11ceae72e558b84b8736"
+    },
+    {
+      "source": "digital_cousins/v1/io.py",
+      "destination": "src/hazardtwin3d/reconstruction/io.py",
+      "source_sha256": "5112f86063fce22fed9399b2e7349315270135afe42402aa5b449449c47fff86",
+      "relocated_sha256": "5112f86063fce22fed9399b2e7349315270135afe42402aa5b449449c47fff86"
+    },
+    {
+      "source": "digital_cousins/v1/joint_compat.py",
+      "destination": "src/hazardtwin3d/reconstruction/joint_compat.py",
+      "source_sha256": "d9308393be8193846d6cdd8ee359dd1ee367af7a74358208d18605af58b9b379",
+      "relocated_sha256": "d9308393be8193846d6cdd8ee359dd1ee367af7a74358208d18605af58b9b379"
+    },
+    {
+      "source": "digital_cousins/v1/knife_assets.py",
+      "destination": "src/hazardtwin3d/reconstruction/knife_assets.py",
+      "source_sha256": "31ffe133095c1ab8bb9c38e1173ab478a795d59815bed2d9a049cd5659ba16d3",
+      "relocated_sha256": "31ffe133095c1ab8bb9c38e1173ab478a795d59815bed2d9a049cd5659ba16d3"
+    },
+    {
+      "source": "digital_cousins/v1/knife_pickup.py",
+      "destination": "src/hazardtwin3d/reconstruction/knife_pickup.py",
+      "source_sha256": "d3cae1c516655e9d68e82ea173cde7f0f2da3929d4f21384b7fb1f2b4ccd0243",
+      "relocated_sha256": "d3cae1c516655e9d68e82ea173cde7f0f2da3929d4f21384b7fb1f2b4ccd0243"
+    },
+    {
+      "source": "digital_cousins/v1/knife_support.py",
+      "destination": "src/hazardtwin3d/reconstruction/knife_support.py",
+      "source_sha256": "4868a5561d6a8606d1908d19994b729a65eae9f6397b43e46d107e43d8923a2b",
+      "relocated_sha256": "4868a5561d6a8606d1908d19994b729a65eae9f6397b43e46d107e43d8923a2b"
+    },
+    {
+      "source": "digital_cousins/v1/knife_workspace.py",
+      "destination": "src/hazardtwin3d/reconstruction/knife_workspace.py",
+      "source_sha256": "2cff827c8a1ae7b2b4fce089438e93cd57f3db53ca5bd7ab6b81398571592ef2",
+      "relocated_sha256": "2cff827c8a1ae7b2b4fce089438e93cd57f3db53ca5bd7ab6b81398571592ef2"
+    },
+    {
+      "source": "digital_cousins/v1/manipulation_validation.py",
+      "destination": "src/hazardtwin3d/reconstruction/manipulation_validation.py",
+      "source_sha256": "0da8cbc34fd4f9c3f0495f4eadd8d0eb2077f17fd1bcb8994d13bf34a17e0c8e",
+      "relocated_sha256": "0da8cbc34fd4f9c3f0495f4eadd8d0eb2077f17fd1bcb8994d13bf34a17e0c8e"
+    },
+    {
+      "source": "digital_cousins/v1/mesh_manipulation.py",
+      "destination": "src/hazardtwin3d/reconstruction/mesh_manipulation.py",
+      "source_sha256": "cefe2ab0ece58998d477fae2a231ba37d209dcae721d5f3d09e8b1fee105465e",
+      "relocated_sha256": "cefe2ab0ece58998d477fae2a231ba37d209dcae721d5f3d09e8b1fee105465e"
+    },
+    {
+      "source": "digital_cousins/v1/mesh_motion.py",
+      "destination": "src/hazardtwin3d/reconstruction/mesh_motion.py",
+      "source_sha256": "cd8de768f06a7ac38a9357aebed5b6341ebabb41d68d73007490fa69b5013ee5",
+      "relocated_sha256": "cd8de768f06a7ac38a9357aebed5b6341ebabb41d68d73007490fa69b5013ee5"
+    },
+    {
+      "source": "digital_cousins/v1/model_client.py",
+      "destination": "src/hazardtwin3d/reconstruction/model_client.py",
+      "source_sha256": "eb4bfa108769631c9e07b4353f4e72af6f5114de109283cf8ec3872bd8092637",
+      "relocated_sha256": "eb4bfa108769631c9e07b4353f4e72af6f5114de109283cf8ec3872bd8092637"
+    },
+    {
+      "source": "digital_cousins/v1/multi_agent.py",
+      "destination": "src/hazardtwin3d/reconstruction/multi_agent.py",
+      "source_sha256": "a305570db7e44c52971717d85de49e35e1d4ff8a8bedf11bd4aa49ca6027ccfa",
+      "relocated_sha256": "6854ba9c299e61e5980946ba1d0437ba97bffec5f522d139b1f8f8bd2dbccff6"
+    },
+    {
+      "source": "digital_cousins/v1/physical_evidence.py",
+      "destination": "src/hazardtwin3d/reconstruction/physical_evidence.py",
+      "source_sha256": "b7fda679bedbf8e37748ef5cba1291e4208d4a54c551f8bc4daf6d2e1982fd49",
+      "relocated_sha256": "b7fda679bedbf8e37748ef5cba1291e4208d4a54c551f8bc4daf6d2e1982fd49"
+    },
+    {
+      "source": "digital_cousins/v1/pipeline.py",
+      "destination": "src/hazardtwin3d/reconstruction/pipeline.py",
+      "source_sha256": "78e3a6b5ab6eb732b2ccd9cd3f277ecd2a1db2e36fc724a406da8807dfc2b31d",
+      "relocated_sha256": "4915dfb1f42344611249c4b7b738c7e59c76395daf1649467aa7409f687846ca"
+    },
+    {
+      "source": "digital_cousins/v1/preheld_visuals.py",
+      "destination": "src/hazardtwin3d/reconstruction/preheld_visuals.py",
+      "source_sha256": "25547cd32d0a6493917b6cfe01a75f6480eae44447b716e2d43a7859ec140714",
+      "relocated_sha256": "25547cd32d0a6493917b6cfe01a75f6480eae44447b716e2d43a7859ec140714"
+    },
+    {
+      "source": "digital_cousins/v1/prompt_context.py",
+      "destination": "src/hazardtwin3d/reconstruction/prompt_context.py",
+      "source_sha256": "1f836b8c90d7bcc7eb358258135877417d1f1267e79d6909a44aee3686f929fc",
+      "relocated_sha256": "1f836b8c90d7bcc7eb358258135877417d1f1267e79d6909a44aee3686f929fc"
+    },
+    {
+      "source": "digital_cousins/v1/prompts.py",
+      "destination": "src/hazardtwin3d/reconstruction/prompts.py",
+      "source_sha256": "23ae60f30bdfc08f5c6207d003ebc2c3c372f7d3f64b5e28e359b244fe4cdcc7",
+      "relocated_sha256": "23ae60f30bdfc08f5c6207d003ebc2c3c372f7d3f64b5e28e359b244fe4cdcc7"
+    },
+    {
+      "source": "digital_cousins/v1/render_policy.py",
+      "destination": "src/hazardtwin3d/reconstruction/render_policy.py",
+      "source_sha256": "bd6d5f4e72acd88b5b4828716e8e8b3490f36865aec83352870dfc387360c335",
+      "relocated_sha256": "bd6d5f4e72acd88b5b4828716e8e8b3490f36865aec83352870dfc387360c335"
+    },
+    {
+      "source": "digital_cousins/v1/rigid_appliances.py",
+      "destination": "src/hazardtwin3d/reconstruction/rigid_appliances.py",
+      "source_sha256": "28e4cfc6556d745dcf039f406ffd441ee61b8807f097c441719560930b97ee9b",
+      "relocated_sha256": "90ed1d0ee305bdcc0183a5463cac7181d4963b7daf5b02741f47a81649c38754"
+    },
+    {
+      "source": "digital_cousins/v1/robot_support.py",
+      "destination": "src/hazardtwin3d/reconstruction/robot_support.py",
+      "source_sha256": "ab21eb74a834b686630e6090c7b73fed788a6b16b8349c57b383b535469baab2",
+      "relocated_sha256": "ab21eb74a834b686630e6090c7b73fed788a6b16b8349c57b383b535469baab2"
+    },
+    {
+      "source": "digital_cousins/v1/round_memory.py",
+      "destination": "src/hazardtwin3d/reconstruction/round_memory.py",
+      "source_sha256": "dc0b79005343b2131392c3356eb96900e525405b2a7179c06e65fdbd3a948c02",
+      "relocated_sha256": "dc0b79005343b2131392c3356eb96900e525405b2a7179c06e65fdbd3a948c02"
+    },
+    {
+      "source": "digital_cousins/v1/runtime.py",
+      "destination": "src/hazardtwin3d/reconstruction/runtime.py",
+      "source_sha256": "d5b671d2ab0c5cade1b4e6b29092251f9e3c36752917f1022c69b3da7dfa0059",
+      "relocated_sha256": "aff45adfbb982f25bd36f94f48fe8424f1038d9bd871bb69947d6186accf5992"
+    },
+    {
+      "source": "digital_cousins/v1/scene_effects.py",
+      "destination": "src/hazardtwin3d/reconstruction/scene_effects.py",
+      "source_sha256": "0fab15100fa0e1fecf2c88b77bf599f3948106214ae7a25a53f57fef6d14ba50",
+      "relocated_sha256": "0fab15100fa0e1fecf2c88b77bf599f3948106214ae7a25a53f57fef6d14ba50"
+    },
+    {
+      "source": "digital_cousins/v1/scene_graph.py",
+      "destination": "src/hazardtwin3d/reconstruction/scene_graph.py",
+      "source_sha256": "15c90b09b9574900ed5dd85d13259dd95f96389d2740799b01eb1a9398e492d0",
+      "relocated_sha256": "15c90b09b9574900ed5dd85d13259dd95f96389d2740799b01eb1a9398e492d0"
+    },
+    {
+      "source": "digital_cousins/v1/scene_query_sync.py",
+      "destination": "src/hazardtwin3d/reconstruction/scene_query_sync.py",
+      "source_sha256": "fda889ff1416d6257606e658b5c7f96091a6a6771f6359a16424c3c3a6e6bbf9",
+      "relocated_sha256": "fda889ff1416d6257606e658b5c7f96091a6a6771f6359a16424c3c3a6e6bbf9"
+    },
+    {
+      "source": "digital_cousins/v1/schema.py",
+      "destination": "src/hazardtwin3d/reconstruction/schema.py",
+      "source_sha256": "8376c11d9240d0127f0e8f8620b31019d75dbed8538a552e52e639ccf3d93d7f",
+      "relocated_sha256": "dfdee6be396dd9764f92ae971d4642e14fcb515d4bf3f61020a582625cb2f285"
+    },
+    {
+      "source": "digital_cousins/v1/single_agent.py",
+      "destination": "src/hazardtwin3d/reconstruction/single_agent.py",
+      "source_sha256": "bc481010ae558226ac4804361a9240e8e3510c33e7844d3ce1f82bbb2875746e",
+      "relocated_sha256": "0263980596030b5861e6ffe80f3aeb00bd1b8bbd33ef6d2c566e105b4a0da59f"
+    },
+    {
+      "source": "digital_cousins/v1/single_agent_prompts.py",
+      "destination": "src/hazardtwin3d/reconstruction/single_agent_prompts.py",
+      "source_sha256": "634ea57bcbb238601f5c98b9650b2cff1aef8820991769b90d59b641308ce124",
+      "relocated_sha256": "634ea57bcbb238601f5c98b9650b2cff1aef8820991769b90d59b641308ce124"
+    },
+    {
+      "source": "digital_cousins/v1/stove_controls.py",
+      "destination": "src/hazardtwin3d/reconstruction/stove_controls.py",
+      "source_sha256": "796a4d32a79eae0a424f060c6df38333bb6d301cac226fa86d93fa1dd5fdef22",
+      "relocated_sha256": "796a4d32a79eae0a424f060c6df38333bb6d301cac226fa86d93fa1dd5fdef22"
+    },
+    {
+      "source": "digital_cousins/v1/support_surface.py",
+      "destination": "src/hazardtwin3d/reconstruction/support_surface.py",
+      "source_sha256": "4cb7a21d310fb494f22b0a52f291c0fc614bd519c91a696a691e660b0301e917",
+      "relocated_sha256": "4cb7a21d310fb494f22b0a52f291c0fc614bd519c91a696a691e660b0301e917"
+    },
+    {
+      "source": "digital_cousins/v1/support_validation.py",
+      "destination": "src/hazardtwin3d/reconstruction/support_validation.py",
+      "source_sha256": "af43ca41929d9aa6955059c4631670682ea7152b86ac1a3c3e539da408038671",
+      "relocated_sha256": "af43ca41929d9aa6955059c4631670682ea7152b86ac1a3c3e539da408038671"
+    },
+    {
+      "source": "digital_cousins/v1/token_usage.py",
+      "destination": "src/hazardtwin3d/reconstruction/token_usage.py",
+      "source_sha256": "5c9e8e095f32dd4da36b0e5c1ebb65796445dfeccf2814fd522859f3aa9f3fbf",
+      "relocated_sha256": "5c9e8e095f32dd4da36b0e5c1ebb65796445dfeccf2814fd522859f3aa9f3fbf"
+    },
+    {
+      "source": "digital_cousins/v1/verification_video.py",
+      "destination": "src/hazardtwin3d/reconstruction/verification_video.py",
+      "source_sha256": "f3660646925ef9872a91fba6b9221c896299211805d9a7b13ebbd501aff56e91",
+      "relocated_sha256": "f3660646925ef9872a91fba6b9221c896299211805d9a7b13ebbd501aff56e91"
+    },
+    {
+      "source": "digital_cousins/v1/water_controls.py",
+      "destination": "src/hazardtwin3d/reconstruction/water_controls.py",
+      "source_sha256": "7964575c165ac9928a5df530c94c2ae70deba8d84847adc11eedc5206778f173",
+      "relocated_sha256": "7964575c165ac9928a5df530c94c2ae70deba8d84847adc11eedc5206778f173"
+    },
+    {
+      "source": "digital_cousins/v1/water_effects.py",
+      "destination": "src/hazardtwin3d/reconstruction/water_effects.py",
+      "source_sha256": "7a1319a2f72365f558fdd3b8deb5aca4423679f37a59950620e834f6b068f452",
+      "relocated_sha256": "7a1319a2f72365f558fdd3b8deb5aca4423679f37a59950620e834f6b068f452"
+    },
+    {
+      "source": "digital_cousins/v1/water_geometry.py",
+      "destination": "src/hazardtwin3d/reconstruction/water_geometry.py",
+      "source_sha256": "0f69614c002f58eb4623bea150b6bba3e42a93a9beb81fb96d9aa9f7a1a72da1",
+      "relocated_sha256": "0f69614c002f58eb4623bea150b6bba3e42a93a9beb81fb96d9aa9f7a1a72da1"
+    },
+    {
+      "source": "digital_cousins/v1/water_safety.py",
+      "destination": "src/hazardtwin3d/reconstruction/water_safety.py",
+      "source_sha256": "0074079224dcc0f95ade99adb5e8c016a7cfe81a4f6000b87d4ac578eed0c85b",
+      "relocated_sha256": "0074079224dcc0f95ade99adb5e8c016a7cfe81a4f6000b87d4ac578eed0c85b"
+    },
+    {
+      "source": "experiments/agent_ablation/policy.py",
+      "destination": "src/hazardtwin3d/visualization/policy.py",
+      "source_sha256": "2add595a7c06f808989d06d55f97088b1fcbc2a2b8aeb3deb702b3b2e1ed9fe6",
+      "relocated_sha256": "5c3bd48ca0cbe69c5e43285320cb9821e8d300b77ded1d67dbbe0e34e046302b"
+    }
+  ],
+  "existing_packaging_exceptions": [
+    {
+      "source": "digital_cousins/v1/__init__.py",
+      "destination": "src/hazardtwin3d/reconstruction/__init__.py",
+      "source_sha256": "ffc24a16e390562634428e4ed36c90523cf33cc9972d6d1234dbcb2240c35d84",
+      "relocated_sha256": "13b9b76baea6429d5cdcb2c05d2943e5d92cd40c6d51461d8ba2b2b0cff6c191"
+    },
+    {
+      "source": "digital_cousins/v1/asset_retrieval.py",
+      "destination": "src/hazardtwin3d/reconstruction/asset_retrieval.py",
+      "source_sha256": "b9179257f8d85bbffa976d00498ec29e4ffb6d64d49d0587f9b4eeedb7782900",
+      "relocated_sha256": "c20338fa82276aeff693a12b24f26606595b7e3475c835f2ea3b9c1efd1e87b4"
+    },
+    {
+      "source": "digital_cousins/v1/hazardarena.py",
+      "destination": "src/hazardtwin3d/reconstruction/hazardarena.py",
+      "source_sha256": "09ca0d3b47dcdde1dbab3878b0cce6bd744312feb0230628bab7a934e96203d1",
+      "relocated_sha256": "727eba17a045df69fe5070cf8cbbd57b973cbfb8250b4b8162aba0f51865a244"
+    },
+    {
+      "source": "digital_cousins/v1/local_asset_paths.py",
+      "destination": "src/hazardtwin3d/reconstruction/local_asset_paths.py",
+      "source_sha256": "d07959624c5e78f00b3e01edb9c7e5a2aef0f04351dab65d50e3d4490a416a70",
+      "relocated_sha256": "587ff820f93b39bedace64a2b7273cd83fc71d84b89c37574aa4c4562472521f"
+    },
+    {
+      "source": "digital_cousins/v1/runtime_paths.py",
+      "destination": "src/hazardtwin3d/reconstruction/runtime_paths.py",
+      "source_sha256": "f9e6034563fdc6dc890176a4af208dee91732a1ef248867717568654d1df97b8",
+      "relocated_sha256": "913895ae7481714cd6d88f0c3a5320cd4e3b43ec3ba784f0999f6224830da5d5"
+    },
+    {
+      "source": "digital_cousins/v1/synbody.py",
+      "destination": "src/hazardtwin3d/reconstruction/synbody.py",
+      "source_sha256": "101a36db77dc9b443dc00f6bd60cc7e90cd6139c5c7fd60273018044589086eb",
+      "relocated_sha256": "3852a71851467fc27b85d67bbc7945b9ec6c969b041f5898d59c56caf9d5c034"
+    }
+  ],
+  "exception_notes": {
+    "__init__.py": "Package import avoids automatic environment mutation.",
+    "runtime_paths.py": "Installed package cache paths and configurable assets.",
+    "local_asset_paths.py": "Portable asset root and legacy relocated artifact resolution.",
+    "synbody.py": "Portable fallback asset path.",
+    "hazardarena.py": "Portable fallback asset path.",
+    "asset_retrieval.py": "Portable asset root and explicit catalog opt-out of automatic discovery; pre-existing package extension."
+  }
+}

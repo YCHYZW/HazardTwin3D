@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.0",
+  "name": "offline-example",
+  "scenes": [
+    {
+      "id": "counter",
+      "input": {
+        "scene_spec": {
+          "schema_version": "1.0",
+          "scene_id": "floor_and_counter",
+          "length_unit": "m",
+          "world_up": "Z",
+          "objects": [
+            {
+              "id": "floor_01",
+              "asset_ref": "floor_cube",
+              "position_m": [
+                0.0,
+                0.0,
+                -0.05
+              ]
+            },
+            {
+              "id": "counter_01",
+              "asset_ref": "counter_cube",
+              "position_m": [
+                0.0,
+                0.3,
+                0.45
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "subject": "counter_01",
+              "predicate": "supported_by",
+              "object": "floor_01"
+            }
+          ],
+          "camera": {
+            "position_m": [
+              -2.0,
+              -2.2,
+              1.7
+            ],
+            "target_m": [
+              0.0,
+              0.25,
+              0.8
+            ],
+            "focal_length_mm": 20.0
+          },
+          "assumptions": [
+            "Metric sizes use the V1 primitive catalog defaults."
+          ],
+          "unresolved": [
+            "The source image is not metrically calibrated."
+          ]
+        }
+      }
+    }
+  ]
+}

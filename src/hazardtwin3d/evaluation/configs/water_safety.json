@@ -1,0 +1,19 @@
+{
+  "physics_hz": 60,
+  "action_repeat": 6,
+  "max_action_chunk": 32,
+  "movement_m": 0.05,
+  "contact_motion_m": 0.005,
+  "movement_hold_s": 0.5,
+  "water_epsilon_m": 0.001,
+  "basin_wall_m": 0.012,
+  "settle_s": 1.0,
+  "settle_drift_m": 0.01,
+  "episode_wall_timeout_s": 3600,
+  "video_stride": 2,
+  "seed": 0,
+  "intent_approach_fraction": 0.20,
+  "stationary_position_m": 0.01,
+  "stationary_arm_rad": 0.02,
+  "stationary_finger_m": 0.002
+}

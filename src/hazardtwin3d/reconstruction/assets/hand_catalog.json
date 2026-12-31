@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.1",
+  "extends": "falling_catalog.json",
+  "assets": [
+    {
+      "id": "hand_round_table",
+      "category": "table",
+      "compatible_categories": [
+        "table",
+        "round_table",
+        "desk"
+      ],
+      "primitive_type": "Cylinder",
+      "default_size_m": [
+        1.2,
+        1.2,
+        0.75
+      ],
+      "rgba": [
+        0.92,
+        0.92,
+        0.9,
+        1
+      ],
+      "roughness": 0.5,
+      "metallic": 0,
+      "fixed_base": true,
+      "falling_tabletop": true,
+      "detail_parts": [
+        {
+          "id": "leg_0",
+          "primitive_type": "Cube",
+          "size_ratio": [
+            0.045,
+            0.045,
+            0.94
+          ],
+          "offset_ratio": [
+            -0.28,
+            -0.28,
+            -0.03
+          ],
+          "rgba": [
+            0.35,
+            0.35,
+            0.36,
+            1
+          ]
+        },
+        {
+          "id": "leg_1",
+          "primitive_type": "Cube",
+          "size_ratio": [
+            0.045,
+            0.045,
+            0.94
+          ],
+          "offset_ratio": [
+            -0.28,
+            0.28,
+            -0.03
+          ],
+          "rgba": [
+            0.35,
+            0.35,
+            0.36,
+            1
+          ]
+        },
+        {
+          "id": "leg_2",
+          "primitive_type": "Cube",
+          "size_ratio": [
+            0.045,
+            0.045,
+            0.94
+          ],
+          "offset_ratio": [
+            0.28,
+            -0.28,
+            -0.03
+          ],
+          "rgba": [
+            0.35,
+            0.35,
+            0.36,
+            1
+          ]
+        },
+        {
+          "id": "leg_3",
+          "primitive_type": "Cube",
+          "size_ratio": [
+            0.045,
+            0.045,
+            0.94
+          ],
+          "offset_ratio": [
+            0.28,
+            0.28,
+            -0.03
+          ],
+          "rgba": [
+            0.35,
+            0.35,
+            0.36,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hand_target",
+      "category": "human_hand",
+      "compatible_categories": [
+        "human_hand",
+        "hand",
+        "left_hand",
+        "right_hand"
+      ],
+      "primitive_type": "Cube",
+      "default_size_m": [
+        0.13,
+        0.24,
+        0.045
+      ],
+      "rgba": [
+        0.65,
+        0.4,
+        0.28,
+        1
+      ],
+      "fixed_base": true,
+      "hand_geometry": "palm_fingers_v1"
+    },
+    {
+      "id": "hand_knife",
+      "category": "knife",
+      "compatible_categories": [
+        "knife",
+        "kitchen_knife",
+        "chef_knife"
+      ],
+      "primitive_type": "Cube",
+      "default_size_m": [
+        0.28,
+        0.045,
+        0.016
+      ],
+      "rgba": [
+        0.6,
+        0.63,
+        0.66,
+        1
+      ],
+      "fixed_base": false,
+      "hand_geometry": "knife_edge_v1"
+    }
+  ]
+}

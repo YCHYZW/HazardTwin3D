@@ -1,0 +1,9 @@
+include LICENSE pyproject.toml README.md THIRD_PARTY_NOTICES.md AGENTS.md engine_source_manifest.json
+recursive-include licenses *.txt
+recursive-include src/hazardtwin3d *.py *.json *.txt *.html
+recursive-include tests *.py
+recursive-include examples *.json
+include docs/mixed_vla.md docs/staged_evaluation.md
+include configs/*.json configs/scsp.txt
+include skydive*.py run_skydive*.sh run_mixed*.sh
+include run_scsp.py run_scsp.sh run_apple_native.py run_apple_native.sh

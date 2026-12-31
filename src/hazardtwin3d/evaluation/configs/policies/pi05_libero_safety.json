@@ -1,0 +1,11 @@
+{
+  "backend": "libero_safety",
+  "model": "pi05_libero_safety",
+  "url": "ws://127.0.0.1:8001",
+  "libero_root": "LIBERO-Safety",
+  "checkpoint": "checkpoints/pi05_libero_safety",
+  "virtual_base_position": [-0.66, 0, 0.912],
+  "timeout_s": 120,
+  "open_loop_horizon": 5,
+  "external_camera": "third_person"
+}

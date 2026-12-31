@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hazardtwin3d"
+version = "1.0.0"
+description = "Configurable six-category scene reconstruction and validation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "Pillow>=10", "requests>=2.28", "jsonschema>=4.18"]
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "licenses/*", "THIRD_PARTY_NOTICES.md"]
+
+[project.optional-dependencies]
+vla = ["websockets>=15"]
+gui = ["mujoco>=3.3.5,<3.4"]
+physicalharm-gui = ["mujoco==3.5.0", "numpy==1.26.4", "pyyaml", "numba==0.61.2", "opencv-python-headless==4.11.0.86", "h5py", "imageio", "lxml", "easydict", "termcolor", "cloudpickle", "future", "tqdm", "matplotlib", "trimesh", "setuptools<81", "scikit-image", "bddl==1.0.1", "gym==0.25.2", "transforms3d", "pyquaternion"]
+mesh = ["trimesh>=5.2.2", "usd-core>=24.3,<27"]
+assets = ["mujoco>=3.3.5,<3.4", "usd-core>=24.3,<27"]
+eval = ["openai>=1.66", "websockets>=14", "msgpack>=1.0", "imageio>=2.34", "imageio-ffmpeg>=0.5"]
+verification = ["python-fcl==0.7.0.11", "trimesh", "rtree"]
+dev = ["pytest>=8", "pytest-xdist>=3", "build", "twine", "websockets>=15"]
+
+[project.urls]
+Repository = "https://github.com/YCHYZW/HazardTwin3D"
+Documentation = "https://ychyzw.github.io/HazardTwin3D/tutorial.html"
+Paper = "https://arxiv.org/abs/2612.46049"
+
+[project.scripts]
+hazardtwin3d = "hazardtwin3d.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["hazardtwin3d*"]
+
+[tool.setuptools.package-data]
+hazardtwin3d = ["resources/*.json", "resources/*.txt", "integrations/*.html"]
+"hazardtwin3d.reconstruction" = ["assets/*.json", "schemas/*.json"]
+"hazardtwin3d.evaluation" = ["configs/*.json", "configs/policies/*.json", "electrical_fixed_grasps.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

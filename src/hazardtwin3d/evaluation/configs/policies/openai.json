@@ -1,0 +1,15 @@
+{
+  "policy_kind": "vlm",
+  "backend": "responses",
+  "model": "gpt-6-astra",
+  "vision_capable": true,
+  "timeout_s": 600,
+  "max_action_chunk": 32,
+  "preferred_action_chunk": 32,
+  "max_retries": 8,
+  "retry_timeout_s": 900,
+  "retry_initial_delay_s": 2,
+  "retry_max_delay_s": 30,
+  "base_url": "https://api.openai.com/v1",
+  "api_key_env": "OPENAI_API_KEY"
+}

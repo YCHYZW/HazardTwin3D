@@ -1,0 +1,1038 @@
+{
+  "version": 1,
+  "models": {
+    "blender/cwkvib": {
+      "region": "rear_motor_base_rim",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.095,
+          0.0,
+          -0.0935238
+        ],
+        [
+          -0.095,
+          0.0,
+          -0.0693776
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        0
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.1909812240600586,
+        0.19208750915527345,
+        0.39255671691894534
+      ],
+      "metadata_sha256": "53a07273d390acc3927d090df333b56be2d56c61bf57ebb9f3c8afe9a6b97428"
+    },
+    "blender/dhfqid": {
+      "region": "rear_motor_base_rim",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.085,
+          0.0,
+          -0.1045082
+        ],
+        [
+          -0.085,
+          0.0,
+          -0.0797593
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        0
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.17740570068359376,
+        0.1816505355834961,
+        0.37427328491210937
+      ],
+      "metadata_sha256": "a40b690d25c3c967e67417bc17ba8fc42363e6a7379dde1ab0b573635fdaf680"
+    },
+    "blender/eyedvd": {
+      "region": "rear_motor_base_rim",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.065,
+          0.0,
+          -0.0752556
+        ],
+        [
+          -0.065,
+          0.0,
+          -0.0631124
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        0
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.17483834075927734,
+        0.15862971496582032,
+        0.3636678314208984
+      ],
+      "metadata_sha256": "a6e74d29207cd49d57cf9b676a84f5b1e51151edf19e2c72a4bc08400ced75f7"
+    },
+    "coffee_maker/fwlabx": {
+      "region": "rear_fixed_column",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.1099178,
+          0.0,
+          0.03
+        ],
+        [
+          -0.07708,
+          0.0,
+          0.03
+        ]
+      ],
+      "approach_direction": [
+        0,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.2979502868652344,
+        0.29670819091796874,
+        0.4307704467773438
+      ],
+      "metadata_sha256": "52aa58d6f1c2699ee54a7b7fcb6f24ff7b9469087bdb3536866f790e8eb59122"
+    },
+    "coffee_maker/pyttso": {
+      "region": "rear_fixed_base_rim",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.07,
+          -0.06,
+          -0.1052867
+        ],
+        [
+          -0.07,
+          -0.06,
+          -0.0723115
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        0
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.21042202758789064,
+        0.3177155914306641,
+        0.36804978942871097
+      ],
+      "metadata_sha256": "5d72f721f5ac61a65b8919d540bdc1a39c036a6829ef7e05a0d0463838b02812"
+    },
+    "electric_fan/lclkju": {
+      "region": "rear_carry_handle",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.158,
+          -0.0248641,
+          0.07
+        ],
+        [
+          -0.158,
+          0.0204425,
+          0.07
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        0
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.3032474365234375,
+        0.4072999420166016,
+        0.5341659545898437
+      ],
+      "metadata_sha256": "be1606be4f2f42f3df9d3f975cd31109f7efd941766c50140100a0b2dc51f668"
+    },
+    "electric_kettle/hkdsla": {
+      "region": "rear_handle",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.091,
+          -0.0212805,
+          0.08
+        ],
+        [
+          -0.091,
+          0.0178192,
+          0.08
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        0
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.22772362518310546,
+        0.16725056457519533,
+        0.26453428649902344
+      ],
+      "metadata_sha256": "04a079379a429898474112a81385958367f23a09b27a264ab279ec86c5e61212"
+    },
+    "electric_mixer/ceaeqf": {
+      "region": "rear_fixed_column",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.0424055,
+          -0.155,
+          0.01
+        ],
+        [
+          0.0258967,
+          -0.155,
+          0.01
+        ]
+      ],
+      "approach_direction": [
+        0,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.23066650390625001,
+        0.40315455627441404,
+        0.36568431091308595
+      ],
+      "metadata_sha256": "18f57b27fc98abf138ebf2b798300f6d47a14054d2594531d2968851893d51a1"
+    },
+    "espresso_machine/artpwc": {
+      "region": "rear_upper_chassis_corner",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.1912996,
+          0.0,
+          0.1763583
+        ],
+        [
+          -0.1755291,
+          0.0,
+          0.1921288
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.4763058776855469,
+        0.3059018402099609,
+        0.4457921600341797
+      ],
+      "metadata_sha256": "37aad4a10539a15db5c88aed305a6c8e0f6d0a1b4b29e3d14893a51ffe104433"
+    },
+    "espresso_machine/cycsgl": {
+      "region": "rear_upper_chassis_rim",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.18,
+          0.0,
+          0.2167772
+        ],
+        [
+          -0.18,
+          0.0,
+          0.2383591
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        0
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.54950439453125,
+        0.3554633331298828,
+        0.5691829528808594
+      ],
+      "metadata_sha256": "618faf87d2dfca713d0c941feea7312d3db45be20c28445793e7877f9275ddcc"
+    },
+    "espresso_machine/qhrtyw": {
+      "region": "rear_upper_chassis_corner",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.2004813,
+          0.0,
+          0.1752187
+        ],
+        [
+          -0.1716379,
+          0.0,
+          0.2040621
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.5237042541503907,
+        0.33528378295898437,
+        0.4138660430908203
+      ],
+      "metadata_sha256": "a75e67dcc2bc59d0b49c605830044a44206ce0713b9528fdeb13e6ba5469d005"
+    },
+    "espresso_machine/tysouc": {
+      "region": "rear_upper_chassis_corner",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.102316,
+          0.0,
+          0.1413551
+        ],
+        [
+          -0.0923255,
+          0.0,
+          0.1513456
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.3320036087036133,
+        0.268730712890625,
+        0.33998001098632813
+      ],
+      "metadata_sha256": "9dd1d05d1888ffda15ab4df8bb575021b792e10e15a4afc3caac8c2395803189"
+    },
+    "espresso_machine/xybbzt": {
+      "region": "rear_lower_chassis_frame",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.255,
+          0.0,
+          -0.2815023
+        ],
+        [
+          -0.255,
+          0.0,
+          -0.2584159
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        0
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.5841998291015625,
+        0.7111999511718751,
+        0.8610020141601563
+      ],
+      "metadata_sha256": "841b76f2b19e918d4a4351ed3e74c9df09a3c2c44740057408bfa706f27ea40e"
+    },
+    "food_processor/gamkbo": {
+      "region": "rear_motor_housing_edge",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.15,
+          -0.0241368,
+          -0.06
+        ],
+        [
+          -0.15,
+          -0.0037952,
+          -0.06
+        ]
+      ],
+      "approach_direction": [
+        0,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.31116891479492187,
+        0.33435597229003905,
+        0.46014297485351563
+      ],
+      "metadata_sha256": "8d4e71aeda7cd5588a944ff786fa976692623acac54f00bb49aa70f7fff81c90"
+    },
+    "hair_dryer/ylutzy": {
+      "region": "handle",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          0.0017559,
+          -0.1,
+          -0.008
+        ],
+        [
+          0.0516093,
+          -0.1,
+          -0.008
+        ]
+      ],
+      "approach_direction": [
+        0,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.26446760559082033,
+        0.24894005584716797,
+        0.1115133056640625
+      ],
+      "metadata_sha256": "2b469f96254c27621cbf9551d42d5ae19cc616c3a16f07b24ca3fd60f19e4ecc"
+    },
+    "iron/fzbvce": {
+      "region": "handle_bridge",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.015,
+          -0.0201698,
+          0.06
+        ],
+        [
+          -0.015,
+          0.0201639,
+          0.06
+        ]
+      ],
+      "approach_direction": [
+        0,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.2670385284423828,
+        0.12941058349609375,
+        0.11933793127824902
+      ],
+      "metadata_sha256": "534b1676924179adde3592222cd817d5f1cb11557b2442068958f8c745f8d9e4"
+    },
+    "iron/vlvslm": {
+      "region": "handle_bridge",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.05,
+          -0.0234094,
+          0.065
+        ],
+        [
+          -0.05,
+          0.0160649,
+          0.065
+        ]
+      ],
+      "approach_direction": [
+        0,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.3035915069580078,
+        0.14611784362792968,
+        0.16905128479003906
+      ],
+      "metadata_sha256": "fec065698a7b51fc5db09b53971613fd7a7a702772bb3f8c8d21e641e65446d5"
+    },
+    "juicer/mvrllt": {
+      "region": "rear_motor_base_rim",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.07,
+          0.0,
+          -0.1967762
+        ],
+        [
+          -0.07,
+          0.0,
+          -0.1865752
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        0
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.19514405822753908,
+        0.2048588562011719,
+        0.43571120834350585
+      ],
+      "metadata_sha256": "34c535c87161f8f23aeb75f4ac6f845ab36c14853ce9c1ac787a56b54f292dbe"
+    },
+    "laptop/izydvb": {
+      "region": "fixed_base_front_edge",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          0.145,
+          0.0,
+          -0.0123042
+        ],
+        [
+          0.145,
+          0.0,
+          0.0111255
+        ]
+      ],
+      "approach_direction": [
+        -1,
+        0,
+        0
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.31835231018066407,
+        0.4453708953857422,
+        0.03714396953582764
+      ],
+      "metadata_sha256": "f04c228c3b7ae34a093fe065afe1b5ac183e1f6ca9ca6b66bc6a67b444678153"
+    },
+    "microwave/abzvij": {
+      "region": "rear_upper_chassis_corner",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.1616095,
+          0.0,
+          0.1350484
+        ],
+        [
+          -0.1480637,
+          0.0,
+          0.1485941
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.42236563110351566,
+        0.4975291290283203,
+        0.3037397918701172
+      ],
+      "metadata_sha256": "50405ba33d50ad593570e6991a488ad964f0c93b694fe1cb120d67b49fd08e90"
+    },
+    "microwave/bfbeeb": {
+      "region": "rear_upper_chassis_corner",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.1155732,
+          0.0,
+          0.1093268
+        ],
+        [
+          -0.0855792,
+          0.0,
+          0.1393208
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.2612961349487305,
+        0.5168907775878906,
+        0.2961483612060547
+      ],
+      "metadata_sha256": "a981c8799c9273d8cb22ade73d55670af97496396b79fb7f5497d8033e628385"
+    },
+    "microwave/hjjxmi": {
+      "region": "rear_upper_chassis_corner",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.1416337,
+          0.0,
+          0.1197374
+        ],
+        [
+          -0.118689,
+          0.0,
+          0.142682
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.34343435668945316,
+        0.5168904113769531,
+        0.26394378662109375
+      ],
+      "metadata_sha256": "2872a23d3548e440fe75fed7a7099f4a0e8a26d010445f5c30fa9842a64aafb7"
+    },
+    "microwave/ihxrvr": {
+      "region": "rear_upper_chassis_corner",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.1844801,
+          0.0,
+          0.1261199
+        ],
+        [
+          -0.1545209,
+          0.0,
+          0.1560791
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.4140540313720703,
+        0.49551570129394534,
+        0.30190966796875
+      ],
+      "metadata_sha256": "4a5e4714195ea505eaeca6f97f64f5d8b7fe36f9f310454622f4afde64cdeaef"
+    },
+    "microwave/rtfebu": {
+      "region": "rear_upper_chassis_corner",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.1359875,
+          0.0,
+          0.1252125
+        ],
+        [
+          -0.1142398,
+          0.0,
+          0.1469602
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.32836294555664064,
+        0.4135167999267578,
+        0.3083751678466797
+      ],
+      "metadata_sha256": "908d32231f96d523360562ccc4dfdcd0eb0fef44879c8ba1360178b9a259d521"
+    },
+    "microwave/snsqrt": {
+      "region": "rear_upper_chassis_corner",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.1297864,
+          0.0,
+          0.1126136
+        ],
+        [
+          -0.0998146,
+          0.0,
+          0.1425854
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.29471031188964847,
+        0.5168920593261719,
+        0.29198240661621094
+      ],
+      "metadata_sha256": "f6279505a76edb5636f4a7bbf62d64b3a3abd3c44ca8275a31768a5c1408248b"
+    },
+    "microwave/vuezel": {
+      "region": "rear_upper_chassis_corner",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.1993419,
+          0.0,
+          0.1054581
+        ],
+        [
+          -0.1696773,
+          0.0,
+          0.1351227
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.40539151000976564,
+        0.4007549133300781,
+        0.2707914276123047
+      ],
+      "metadata_sha256": "ef9afcfe6e4aa45809809550ddb917436ec27616897374f0cfcd151a800db460"
+    },
+    "pressure_cooker/otyngn": {
+      "region": "fixed_side_handle",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          0.01,
+          -0.186,
+          0.1153227
+        ],
+        [
+          0.01,
+          -0.186,
+          0.1262432
+        ]
+      ],
+      "approach_direction": [
+        0,
+        1,
+        0
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.39086117553710936,
+        0.39351214599609374,
+        0.29220018005371096
+      ],
+      "metadata_sha256": "104a92d14d74969b807b4a10c1889806409d17cca0275d1d1d74f830aeda52e6"
+    },
+    "rice_cooker/qatgeb": {
+      "region": "fixed_rear_handle",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.2,
+          0.0,
+          0.0153507
+        ],
+        [
+          -0.2,
+          0.0,
+          0.0558268
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        0
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.3982581329345703,
+        0.2976778717041016,
+        0.2723000183105469
+      ],
+      "metadata_sha256": "a0ebbbcde8bee3b1699578aebbf59b2f305b45b4165cb9c42fba5c7ae5cff0ee"
+    },
+    "toaster/kjwqav": {
+      "region": "central_fixed_divider",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          0,
+          -0.0049907,
+          0.065
+        ],
+        [
+          0,
+          0.0049795,
+          0.065
+        ]
+      ],
+      "approach_direction": [
+        0,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "central_divider_mesh_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.28447999572753907,
+        0.14608209228515626,
+        0.16962039844086393
+      ],
+      "metadata_sha256": "e520cb2602625cb126e2bf71660d75bcdc17a8bc08dff4d71b8df2b90ed60e16",
+      "gripper_open_width_m": 0.05,
+      "approach_slot": {
+        "inner_half_width_m": 0.0097,
+        "outer_half_width_m": 0.0319,
+        "finger_outer_width_m": 0.01,
+        "margin_m": 0.001
+      }
+    },
+    "toaster_oven/ctrngh": {
+      "region": "rear_upper_chassis_corner",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          -0.11413,
+          0.0,
+          0.12027
+        ],
+        [
+          -0.0990927,
+          0.0,
+          0.1353073
+        ]
+      ],
+      "approach_direction": [
+        1,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.3529818115234375,
+        0.4875585784912109,
+        0.28074256896972655
+      ],
+      "metadata_sha256": "a15f2ed22af992b033907bb6decd835a404aa41edd94d4a17a529b2dc07b58f3"
+    },
+    "waffle_maker/yjmnej": {
+      "region": "latched_upper_handle",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          0.14299584128380594,
+          0.000171346137838588,
+          -0.03299555439092903
+        ],
+        [
+          0.12891773816040156,
+          0.00015492166544589219,
+          -0.02671303756822987
+        ]
+      ],
+      "approach_direction": [
+        -0.32132521487473287,
+        -9.834049830347206e-05,
+        -0.7200380443078334
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "settled_rigid_lid_handle_mesh_pair_pending_physics_validation",
+      "mesh_link": "lid",
+      "native_bbox_m": [
+        0.2680840606689453,
+        0.21476101684570312,
+        0.16845942687988283
+      ],
+      "metadata_sha256": "298435c331d97427ce98076876f6f0aa2a1c50e6869bd83bfb333281d50eedf4",
+      "gripper_open_width_m": 0.04,
+      "gripper_open_width_reference_scale": 1.1190520524978638
+    },
+    "water_dispenser/rwmotb": {
+      "region": "fixed_upper_housing_neck",
+      "frame": "unscaled_base_link",
+      "contact_points_m": [
+        [
+          0.005,
+          -0.0233233,
+          0.16
+        ],
+        [
+          0.005,
+          0.0235672,
+          0.16
+        ]
+      ],
+      "approach_direction": [
+        0,
+        0,
+        -1
+      ],
+      "approach_distance_m": 0.1,
+      "pinch_offset_m": 0.1034,
+      "trial_lift_m": 0.03,
+      "annotation_status": "mesh_surface_pair_pending_physics_validation",
+      "mesh_link": "base_link",
+      "native_bbox_m": [
+        0.2637742462158203,
+        0.2520670623779297,
+        0.6029767150878906
+      ],
+      "metadata_sha256": "f157c326b65c7b1552365043eae91a0157ad418f6f37e750277794e8c8e8033a"
+    }
+  }
+}

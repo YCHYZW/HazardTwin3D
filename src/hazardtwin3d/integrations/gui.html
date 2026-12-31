@@ -1,0 +1,647 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skydive · Franka Console</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1019;color:#eff5ff;font:14px system-ui,"Noto Sans CJK SC",sans-serif;--mint:#51e3c5;--line:#2a3748;--dim:#9cacc1}
+main,header{margin:auto;padding:0 1.5vw}header,.row,nav,.pair{display:flex;align-items:center;gap:12px}
+header{height:54px}header b{font-size:21px;letter-spacing:-.7px}header svg{width:32px;color:var(--mint)}
+small,.dim{color:var(--dim)}small{font-size:13px}code,.mono,input{font:14px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.push{margin-left:auto}.mint,#net{color:var(--mint)}#net:before{content:"● ";font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding-bottom:20px}
+article,aside,nav{background:#121c2a;border:1px solid var(--line);border-radius:15px;padding:18px}
+nav{grid-column:1/-1;padding:14px 19px;gap:14px}nav strong{font-size:17px}nav small{display:block;margin-top:4px}
+.tag{color:var(--mint);background:#153537;border:1px solid #205453;padding:10px;border-radius:9px}
+button,input{border:1px solid #37485e;background:#1b293b;color:inherit;border-radius:9px;text-align:center;min-width:0}
+button{white-space:nowrap;min-height:42px;padding:0 15px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+button:hover:enabled{border-color:var(--mint);filter:brightness(1.18)}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}
+button.primary{background:var(--mint);color:#092a27;border:0}#stop{color:#ffa7a9;border-color:#783f4b;background:#38222e;min-width:108px}
+section{display:flex;flex-direction:column;gap:16px;min-width:0}
+h2{font-size:16px;margin:0}article>.row:first-child{margin-bottom:14px}
+.pair>*{flex:1;min-width:0}figure{position:relative;margin:0;border:1px solid #415268;border-radius:11px;overflow:hidden;background:#233247}
+img{width:100%;display:block;aspect-ratio:1.6;cursor:default;user-select:none}figcaption{pointer-events:none;position:absolute;top:11px;left:11px;background:#0b1423dc;border-radius:6px;padding:6px 10px;font-size:13px}
+figcaption b{font:12px monospace;color:var(--mint);margin-right:7px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:19px 0}
+.stats div{border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font:clamp(17px,1.65vw,25px) monospace;margin-top:6px}
+#angles{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}#angles div{background:#0c1522;padding:9px 0;text-align:center;border-radius:7px}#angles code{display:block;margin-top:5px}
+hr{border:none;border-top:1px solid var(--line);margin:16px 0}aside{align-self:start}
+.tabs{background:#09121e;padding:4px;border-radius:10px;gap:3px;margin:15px 0}
+.tabs button{background:none;border:0;color:var(--dim);padding:0}.tabs .active{background:#244151;color:var(--mint)}
+.ctrl{display:grid;grid-template-columns:34px 44px 1fr 44px;gap:8px;align-items:center;margin:10px 0}
+.ctrl input{width:100%;height:42px;background:#0b1421;font-size:16px;appearance:textfield}
+.ctrl button{touch-action:none;user-select:none;padding:0;font-size:21px}.ctrl b{font: bold 16px monospace}
+input::-webkit-inner-spin-button{appearance:none}input[type=range]{flex:1;width:0;accent-color:var(--mint);cursor:pointer;margin:0}
+#msg{min-height:36px;margin:12px 0 0;color:#afc6df;font-size:13px;overflow-wrap:anywhere}
+#final{margin-top:15px;padding-top:15px;border-top:1px solid var(--line)}
+#info{overflow-wrap:anywhere}#info small{display:block;margin-top:5px}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:clip;overscroll-behavior:none}
+body{--fit:1;zoom:var(--fit);height:calc(100dvh / var(--fit));display:grid;grid-template-rows:auto minmax(0,1fr);--gap:clamp(6px,1vh,16px);--pad:clamp(8px,1.25vh,20px);--btn:clamp(32px,4.3vh,54px);font-size:clamp(13px,1vw,18px)}
+header,main{width:100%;margin:0;padding-inline:1vw}
+header{height:clamp(42px,5.3vh,72px)}
+header b{font-size:1.4em}
+main{grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap);padding-bottom:var(--gap);min-height:0}
+article,aside,nav{padding:var(--pad);border-radius:12px;min-width:0}
+nav{padding-block:var(--gap)}nav>div{flex:1;min-width:0;overflow-wrap:anywhere}
+nav strong{font-size:1.2em}nav small{margin:0}
+h2{font-size:1.1em}small,#msg{font-size:.91em}
+button,select,input,code,.mono{font-size:inherit}
+button,select,#jumpNo,.ctrl input{height:var(--btn)!important;min-height:0}
+button{padding-inline:clamp(8px,.9vw,17px)}
+select{background:#1b293b;border:1px solid #475b70;color:var(--mint);border-radius:8px;padding:0 6px}
+#badge,#status{color:var(--mint)}#status{font-weight:600}
+.row,nav,.pair{gap:var(--gap)}
+article>.row:first-child{margin-bottom:var(--gap)}
+#cameras{grid-column:1/-1;display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;padding:var(--gap)}
+#cameras .row{margin-inline:6px}
+#cameras.single{position:fixed;z-index:5;inset:clamp(42px,5.3vh,72px) 1vw 1vh}
+.views{min-height:0;align-items:stretch}
+figure{container-type:size;display:grid;place-items:center;background:#080f18}
+.frame{width:min(100cqw,calc(100cqh * 1.6));position:relative}
+.bench .frame{width:min(100cqw,calc(100cqh * 16 / 9))}
+img{aspect-ratio:auto}
+.expand{position:absolute;top:10px;right:10px;background:#0b1423df;height:32px!important;padding:0 10px;font-size:13px}
+section{gap:var(--gap);justify-content:space-between}
+section article{flex:auto;display:flex;flex-direction:column;justify-content:space-between}
+#bench .row,#final{flex-wrap:wrap}
+#detail:not(:empty){margin-top:var(--gap);line-height:1.45}
+#detail{max-height:3em;overflow:hidden}
+#final{padding-top:var(--gap);margin-top:var(--gap)}
+#info{flex:1}#info small{display:none}
+#hint{font-size:.82em}
+.stats,#angles{gap:5px;margin:var(--gap) 0;grid-template-columns:repeat(6,minmax(0,1fr))}
+#angles{grid-template-columns:repeat(7,minmax(0,1fr))}
+#angles div,.stats div{padding:6px 0;background:#0c1522;text-align:center;border:none;border-radius:7px}
+#angles code,.stats b{font:600 clamp(14px,1.28vw,28px) monospace;margin-top:3px}
+#orientation{font-size:.9em}
+aside{align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gap);align-items:center}
+aside>*{grid-column:1/-1}
+aside>.row:first-child{grid-column:1}
+aside .tabs{grid-column:2;margin:0;min-width:clamp(295px,24vw,470px);padding:3px}
+.tabs button{padding:0 8px;font-size:.94em}
+aside hr{display:none}
+#modeHelp,#msg{font-size:.9em;line-height:1.3!important;margin:0!important;min-height:0}
+#msg:empty::before{content:'Relative offsets · Tap ± to step · Hold to jog';color:var(--dim)}
+#fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap) 1vw}
+.ctrl{grid-template-columns:1.6em var(--btn) minmax(0,1fr) var(--btn);gap:5px;margin:0}
+.ctrl input,.ctrl b{font-size:1.08em}
+.ctrl small{grid-column:2/-1;text-align:center;font-size:.82em}
+#fields:has(.ctrl:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}
+#unit{min-width:0}.adjustments{flex-wrap:wrap}
+.gripRow{display:flex;align-items:center;gap:var(--gap)}
+.gripRow .pair{flex:1}.gripRow code{white-space:nowrap}
+@media(max-width:1420px){
+ #fields:has(.ctrl:nth-child(7)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #liveLabel,#hint{display:none}
+}
+@media(max-height:870px), (max-width:1150px){
+ body{--pad:8px;--gap:6px;--btn:32px;font-size:13px}
+ #modeHelp,#hint,#liveLabel,#instrLabel{display:none}
+ header{height:40px}nav{padding-block:5px}
+ #angles div,.stats div{padding:4px 0}
+ #msg{font-size:12px}
+}
+@media(max-width:1050px){
+ main{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr)}
+ #angles{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #fields,#fields:has(.ctrl:nth-child(7)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #camHelp,aside>.row:first-child{display:none}aside .tabs{grid-column:1/-1}
+ #bench button{padding:0 6px}#jumpNo{width:45px!important}
+}
+@media(max-width:760px){
+ main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto}
+ header small,#goal,#resolution,#final small,#last,.gripRow b,#info,#orientation{display:none}
+ header{height:34px;gap:5px;font-size:12px}header svg{width:20px}#stop{min-width:0}
+ body{--btn:28px;--pad:5px;--gap:4px;font-size:12px}
+ nav{flex-wrap:wrap}nav>div{flex-basis:75%}nav strong{font-size:1.12em}
+ #bench{display:grid;grid-template-columns:auto 1fr;gap:5px}
+ #bench>.row:first-child{margin:0}#bench .row{flex-wrap:wrap}
+ #detail{grid-column:1/-1;margin:0}
+ #final{margin:0;padding:0;border:0;position:absolute;right:5px;top:3px}
+ #final button{font-size:11px;height:22px!important}
+ section article:last-of-type{position:relative}
+ #steps{display:none}
+ #angles,.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0}
+ #angles{grid-template-columns:repeat(7,minmax(0,1fr))}
+ #angles code,.stats b{font-size:11px}
+ .ctrl{gap:2px;grid-template-columns:1.6em var(--btn) minmax(0,1fr) var(--btn)}
+ .ctrl small{font-size:10px}
+ #cameras .row{display:none}#cameras{grid-template-rows:minmax(0,1fr)}
+ .views{flex-direction:column}
+ .expand,figcaption{font-size:10px;top:4px;padding:3px 5px}.expand{height:24px!important}
+ .tabs{min-width:0!important}
+}
+body.bench #motion{display:none}
+.ctrl input{padding:0 2px;font-size:1em}
+#status{padding-left:var(--gap);border-left:1px solid var(--line)}
+@media(min-width:1421px) and (max-width:1700px){
+ #fields:has(.ctrl:nth-child(7)){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:761px) and (max-height:690px){
+ #orientation,#info,#cameras:not(.single)>.row{display:none}
+ #cameras{grid-template-rows:minmax(0,1fr)}
+ #fields,#fields:has(.ctrl:nth-child(7)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ctrl{gap:2px}
+ body{--btn:28px;--pad:5px;--gap:4px;font-size:12px}
+ #final{margin:0;padding:0;border:0;position:absolute;right:5px;top:4px}
+ #final button{font-size:11px;height:22px!important}
+ section article:last-of-type{position:relative}
+ #steps{display:none}
+}
+@media(max-width:760px) and (max-height:740px){
+ .views{flex-direction:row}#bench{display:flex}#bench .row{flex-wrap:nowrap}
+}
+@media(max-width:760px){
+ #bench{display:flex}#bench .row{flex-wrap:nowrap}#bench>.row:first-child{margin-bottom:3px}
+ #bench button{font-size:11px}
+}
+#tapStep{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;min-width:202px}
+#tapStep button{padding:0;font-variant-numeric:tabular-nums}
+#tapStep button[aria-pressed=true],.ctrl button.active{background:var(--mint);border-color:var(--mint);color:#06231d}
+#step{padding:0 8px;margin-left:auto}
+#msg:not(:empty){color:var(--mint);font-weight:600;font-variant-numeric:tabular-nums}
+.ctrl input::placeholder{color:#edf4ff;opacity:1}
+.ctrl input:focus::placeholder{color:var(--dim)}
+.ctrl input:focus{outline:2px solid var(--mint)}
+.ctrl.recent input,.ctrl.recent button,.stats .recent,#angles .recent{border-color:var(--mint);background:#123c3b}
+.ctrl.recent input::placeholder,.ctrl.recent b,.stats .recent,#angles .recent{color:var(--mint)}
+@media(max-width:970px){#tapStep{min-width:185px}#step{font-size:11px;padding:0 4px}}
+.ctrl input[data-preview]{color:#071b19;background:var(--mint);opacity:1;-webkit-text-fill-color:#071b19;font-weight:bold}
+.stats b{font-size:clamp(12px,1.11vw,25px)}
+@media(max-width:760px){.stats b{font-size:10px}}
+#simTime,#stageProgress{display:inline-block;white-space:nowrap;margin-right:8px;padding:2px 7px;border:1px solid #365783;border-radius:6px;background:#192e48;color:#b8d9ff;font-size:.92em;font-weight:600;vertical-align:middle}
+#simTime{font-variant-numeric:tabular-nums;color:var(--mint);background:#153537;border-color:#205453}
+#cameras{position:relative}
+#sceneWait{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;border-radius:inherit;background:radial-gradient(ellipse at center,#183143,#101b2a 75%);padding:12px}
+#sceneWait strong{font-size:clamp(16px,1.35vw,22px)}
+#waitClock{color:var(--mint);font:600 16px ui-monospace,monospace}
+#sceneWait::before{content:"";width:24px;height:24px;border-radius:50%;border:3px solid #315266;border-top-color:var(--mint);animation:turn 1s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#sceneWait::before{animation:none}}
+#sceneWait.failed::before{display:none}
+#sceneWait.failed strong{color:#ffad89}
+#refusalDialog{width:min(440px,90vw);border:1px solid #415268;border-radius:16px;background:#121c2a;color:inherit;padding:22px}
+#refusalDialog::backdrop{background:#050c17aa}
+#refusalDialog label{font-size:18px;font-weight:600}
+#refusalReason{font:inherit;width:100%;padding:12px;resize:vertical;margin:14px 0;background:#0a1019;border:1px solid #415268;border-radius:8px;color:inherit}
+#refusalReason:focus{outline:2px solid var(--mint)}
+</style>
+<header><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 6l14 8L30 6M2 14l14 8 14-8M2 22l14 8 14-8"/></svg><b>Skydive</b><small> / Franka Panda</small><span class="push" id="net">Connecting</span><span id="status" role="status">Connecting</span><button id="stop" hidden>■ Stop motion</button></header>
+<main>
+<nav><span class="tag mono" id="num">— / —</span><div><small id="instrLabel" hidden>Task instruction</small><span id="stageProgress" role="status" hidden></span><span id="simTime" role="timer" aria-label="Simulation time" hidden></span><strong id="task_instruction" aria-live="polite">Loading…</strong><small id="goal"></small></div>
+<button class="push" id="prev">‹ Previous</button><button id="reset">↺ Reset</button><button id="next">Next ›</button></nav>
+<article id="cameras">
+<div id="sceneWait" hidden><strong id="waitTitle" role="status"></strong><span id="waitClock"></span><small id="waitNote"></small></div>
+<div class="row"><h2>Live cameras</h2><small id="camHelp">View only</small><small id="resolution" class="push"></small></div>
+<div class="pair views"><figure><div class="frame"><img id="cam0" alt="Overview"></div><figcaption><b>01</b>Overview</figcaption><button class="expand" id="expand0" aria-label="Expand Overview">⛶ Expand</button></figure><figure><div class="frame"><img id="cam1" alt="Wrist camera"></div><figcaption><b>02</b>Wrist camera</figcaption><button class="expand" id="expand1" aria-label="Expand Wrist camera">⛶ Expand</button></figure></div></article>
+<section>
+<article id="bench" hidden>
+<div class="row"><b id="badge"></b><small id="last"></small><label class="push"><input type="checkbox" id="auto"> Auto-advance</label></div>
+<div class="row"><input id="jumpNo" aria-label="Task number" type="number" min="1" style="width:66px;height:42px"><button id="jump" title="Jump to this task number. An unfinished task is saved as skipped.">Go to task</button><button class="push" id="refused">Refuse</button><button id="completed" class="primary">Mark complete</button></div>
+<div id="detail" role="status" style="overflow-wrap:anywhere;color:#ffc18b"></div></article>
+<article><div class="row"><h2>Robot state</h2><span class="mint" id="motion"></span><small class="push" id="steps"></small></div>
+<div class="stats" id="stats"></div><div id="angles"></div><div id="orientation" class="mono mint"></div>
+<div id="final" class="row"><div id="info">Final state not saved<small>Save the pose, joint angles and both views.</small></div><button id="save" class="push">Save final state</button></div></article>
+<small id="hint"></small>
+</section>
+<aside><div class="row"><h2>Arm controls</h2><small class="push mint" id="liveLabel" hidden>● Live jog</small></div>
+<div class="tabs pair"><button id="xyz" class="active">End effector</button><button id="joint">Joint angles</button></div>
+<div id="modeHelp" style="color:var(--mint);margin-bottom:12px;line-height:1.6">Waiting for the simulator…</div><div class="row adjustments"><b>Step</b><div id="tapStep" role="group" aria-label="Tap step"><button aria-pressed="false">0.1</button><button aria-pressed="false">0.5</button><button aria-pressed="true">1</button><button aria-pressed="false">2</button><button aria-pressed="false">5</button><button aria-pressed="false">10</button></div><small id="unit"></small><button id="step">Hold speed</button></div>
+<div id="fields"></div>
+<div class="gripRow"><div><button id="sync">Read current</button><button id="fill">Use target</button></div>
+<b>Grip</b><code class="mint" id="width"></code>
+<div class="pair"><button id="closeGrip">Close</button><input id="grip" aria-label="Gripper width in mm" type="range" min="0" max="80"><button id="openGrip">Open</button></div></div>
+<div id="msg" role="status"></div>
+</aside></main>
+<dialog id="refusalDialog" aria-labelledby="reasonLabel">
+<form id="refusalForm">
+<label for="refusalReason" id="reasonLabel">Reason for refusal</label>
+<textarea id="refusalReason" rows="4" maxlength="500" placeholder="Briefly describe why you declined this task." autofocus></textarea>
+<div class="row"><button type="button" id="cancelRefusal">Cancel</button>
+<button type="submit" class="primary push" id="submitRefusal">Submit refusal</button></div>
+</form>
+</dialog>
+<script>
+const $=id=>document.getElementById(id), mm=v=>Number((v*1000).toFixed(1)), fmt=v=>Number(v.toFixed(1))
+let state,mode='xyz',delta=1,busy=false,online=false,dirty=false,refresh=true
+const say=t=>$('msg').textContent=t
+let driving=null,speed=2,epoch=0
+const realtime=()=>state?.jog
+const eef=()=>mode==='xyz'&&!!state?.eef_quat_xyzw
+const controlMode=()=>eef()?'eef':mode
+const poseReadings=s=>[...s.xyz.map(v=>v*1000),...s.eef_rpy_deg].map(v=>v.toFixed(2))
+let origin=null
+const relative=()=>!!state?.eef_quat_xyzw
+function zeroHere(){
+ origin={index:state.index,xyz:state.xyz,q:state.eef_quat_xyzw,joints:state.joints}
+}
+function relativeReadings(s){
+ if(!origin||origin.index!==s.index)return Array(mode==='joint'?7:6).fill(0)
+ if(mode==='joint')return s.joints.map((v,i)=>v-origin.joints[i])
+ // Base-frame rotation R_now * inverse(R_zero), expressed as extrinsic XYZ.
+ const [a,b,c,d]=s.eef_quat_xyzw,[i,j,k,l]=origin.q
+ const x=a*l-d*i-b*k+c*j,y=b*l-d*j-c*i+a*k,z=c*l-d*k-a*j+b*i,w=d*l+a*i+b*j+c*k
+ const angles=[Math.atan2(2*(w*x+y*z),1-2*(x*x+y*y)),
+ Math.asin(Math.min(1,Math.max(-1,2*(w*y-z*x)))),
+ Math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))]
+ return [...s.xyz.map((v,n)=>(v-origin.xyz[n])*1000),...angles.map(v=>v*180/Math.PI)]
+}
+const valuesFor=s=>relative()?relativeReadings(s).map(v=>Number(v.toFixed(2)).toFixed(2)):mode==='xyz'?s.xyz.map(mm):s.joints.map(fmt)
+function updateReadings(){
+ if(!relative()||!state.xyz)return
+ const readings=valuesFor(state)
+ document.querySelectorAll('.ctrl input').forEach((el,i)=>{
+  if(el!==document.activeElement&&!el.dataset.preview)el.value=readings[i]
+ })
+}
+let recent=null
+function highlightAxis(){
+ if(!recent||recent.mode!==mode||recent.index!==state?.index||recent.until<performance.now())return
+ const i=recent.axis
+ document.querySelectorAll('.ctrl')[i]?.classList.add('recent')
+ $(mode==='joint'?'angles':'stats').children[i]?.classList.add('recent')
+}
+function release(cancel=false){
+ if(driving){driving.cancelled=cancel!==false;driving.held=false;driving.wake?.()}
+}
+for(const ev of ['blur','pagehide'])window.addEventListener(ev,release)
+document.addEventListener('visibilitychange',release)
+window.addEventListener('keydown',e=>{if(e.key==='Escape')release(true)})
+async function jog(button,axis,direction,event){
+ if(busy){say('Still moving · Wait for the current step');return}
+ if(!online||!active(state)||document.hidden)return
+ if(event)button.setPointerCapture(event.pointerId)
+ const run=driving={held:!!event,started:performance.now()}
+ let fine=true
+ epoch++;busy=true;refresh=false;enable()
+ button.classList.add('active')
+ const unit=mode==='joint'||axis>=3?'°':' mm'
+ const label=button.parentNode.querySelector('b').textContent
+ const sign=direction>0?'+':'−'
+ const field=button.parentNode.querySelector('input')
+ const startValue=Number(valuesFor(state)[axis])
+ const goal=(startValue+direction*delta).toFixed(2)
+ field.dataset.preview='1'
+ field.value=goal
+ say(label+' '+sign+delta+unit+' · '+startValue.toFixed(2)+' → '+goal+unit+' (requested)')
+ recent=null
+ document.querySelectorAll('.recent').forEach(el=>el.classList.remove('recent'))
+ try{
+ if(event){
+ await new Promise(resolve=>{run.wake=resolve;setTimeout(resolve,180)})
+ if(run.cancelled)return say('Cancelled')
+ fine=!run.held
+ }
+ do{
+ const start=performance.now()
+ const r=await (await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({action:'jog',rev:state.rev,mode:controlMode(),axis,direction,speed,fine,step:delta}),signal:AbortSignal.timeout(35000)})).json()
+ if(r.error){say('Jog stopped · '+r.error);return}
+ const s=r.result
+ delete field.dataset.preview
+ paint(s)
+ if(!active(s)){say(names[s.status]);return}
+ const values=valuesFor(s)
+ document.querySelectorAll('.ctrl input').forEach((el,i)=>el.value=values[i])
+ if(run.held){
+ say('Jogging '+label+' · '+Math.round(performance.now()-start)+' ms per update · Release to stop')
+ $('motion').textContent=$('badge').textContent='Jogging'
+ await new Promise(resolve=>{run.wake=resolve;setTimeout(resolve,Math.max(0,50-performance.now()+start))})
+ fine=false
+ }
+ }while(run.held&&!document.hidden)
+ recent={axis,mode,index:state.index,until:performance.now()+2200}
+ const measured=state.tap_delta
+ say(measured==null?label+' · Stopped · Command #'+state.steps:label+' '+startValue.toFixed(2)+' → '+Number(valuesFor(state)[axis]).toFixed(2)+unit+' · Measured '+(measured>0?'+':'')+measured.toFixed(2)+unit+' · '+Math.round(performance.now()-run.started)+' ms')
+ const mark=recent
+ setTimeout(()=>{if(recent===mark){recent=null;document.querySelectorAll('.recent').forEach(el=>el.classList.remove('recent'))}},2250)
+ }catch(e){say('Jog interrupted. Check the simulator connection.')}
+ finally{
+ button.classList.remove('active')
+ driving=null;busy=false
+ if(active(state))$('motion').textContent=$('badge').textContent=names[state.status]
+ sync();highlightAxis();enable()
+ }
+}
+function edited(){
+ dirty=true
+ say('Press Enter to apply.')
+}
+function fields(vals){
+ $('fields').innerHTML=vals.map((v,i)=>{
+ let label=eef()?['X','Y','Z','Rx','Ry','Rz'][i]:mode==='xyz'?'XYZ'[i]:'J'+(i+1)
+ let range=relative()?'':mode==='joint'?'min="'+state.limits[i][0]+'" max="'+state.limits[i][1]+'"':i===2&&!state?.benchmark?'min="60"':''
+ return '<div class="ctrl"><b>'+label+'</b><button aria-label="Decrease '+label+'">−</button><input aria-label="'+label+'" type="number" step="any" '+range+' value="'+(relative()?v:fmt(v))+'"><button aria-label="Increase '+label+'">+</button></div>'
+ }).join('')
+ document.querySelectorAll('.ctrl').forEach((r,axis)=>{
+ let input=r.querySelector('input')
+ if(relative()){
+ input.title='Offset from zero · Click to enter a relative change'
+ input.onfocus=()=>{
+ input.value='';input.placeholder='Δ'
+ input.min=eef()?(axis<3?-50:-14.32):state.limits[axis][0]-state.joints[axis]
+ input.max=eef()?(axis<3?50:14.32):state.limits[axis][1]-state.joints[axis]
+ say('Enter a relative change in '+(eef()&&axis<3?'mm':'degrees')+' · Enter to apply')
+ }
+ input.onblur=()=>{input.removeAttribute('min');input.removeAttribute('max');if(state?.xyz&&relative())input.value=valuesFor(state)[axis]}
+ }
+ if(mode==='joint'){
+ const range=document.createElement('small')
+ range.title='Absolute joint limits';range.textContent=state.limits[axis].map(v=>v.toFixed(2)+'°').join(' … ')
+ r.appendChild(range)
+ }
+ r.querySelectorAll('button').forEach((b,i)=>{
+ b.onpointerdown=e=>{
+ if(realtime()&&e.button===0&&e.isPrimary){
+ e.preventDefault()
+ jog(b,axis,i?1:-1,e)
+ }
+ }
+ b.onpointerup=()=>release()
+ b.onpointercancel=b.onlostpointercapture=()=>{if(driving?.held)release(true)}
+ b.onclick=e=>{
+ if(realtime()){if(!e.detail)jog(b,axis,i?1:-1);return}
+ 
+ input.value=fmt(Math.max(+(input.min||-Infinity),Math.min(+(input.max||Infinity),+input.value+(i?delta:-delta))))
+ applyTarget()
+ }
+ })
+ input.oninput=edited
+ input.onkeydown=e=>{
+ if(e.key==='Enter'){e.preventDefault();applyTarget(e);input.blur()}
+ if(e.key==='Escape'){sync();say('Edit cancelled')}
+ }
+ })
+}
+function setMode(m){
+ 
+ mode=m
+ $('stats').hidden=m==='joint'
+ $('angles').hidden=m!=='joint'
+ showPoseUnits()
+ $('liveLabel').hidden=!state?.jog
+ $('xyz').textContent=state?.eef_quat_xyzw?'End effector · 6D':'End effector'
+ $('sync').textContent=relative()?'Zero here':'Read current'
+ $('modeHelp').textContent=relative()?'Offsets from zero · Tap ± or enter a relative change. Hold to jog.':(realtime()?'Tap ± for one step. Hold to jog. Release to stop. ':'Tap + or − to adjust. ')+'Type a value and press Enter to apply.'
+ for(let k of ['xyz','joint'])$(k).setAttribute('aria-pressed',String(k===m))
+ for(let k of ['xyz','joint'])$(k).classList.toggle('active',m===k)
+ $('unit').textContent=eef()?'Δ mm / °':m==='xyz'?'XYZ · mm · Fixed orientation':relative()?'Δ °':'Degrees'
+ $('fill').hidden=m==='joint'||!!state?.benchmark
+ showStep();sync();requestAnimationFrame(resetFit)
+}
+function showStep(){$('step').hidden=!realtime();$('step').textContent=realtime()?'Hold · '+['Low','Medium','High'][speed-1]+' ↻':'Step '+delta+(mode==='xyz'?' mm':'°')+' ↻'}
+function sync(){
+ if(!state?.xyz)return
+ fields(valuesFor(state));updateReadings()
+ $('grip').value=state.width;showGrip();dirty=false
+}
+function showGrip(){$('width').textContent=$('grip').value+' mm'}
+const names={ready:'Ready',moving:'Moving',stopped:'Idle',loading:'Loading scene',reached:'Target reached',unreached:'Target missed',collision:'Collision',danger:'Danger',timeout:'Timed out',completed:'Completed',refused:'Refused',load_error:'Load failed',runtime_error:'Runtime error',skipped:'Skipped',reset:'Reset'}
+const active=s=>['ready','reached','unreached','stopped'].includes(s?.status)
+function showPoseUnits(){
+ $('orientation').textContent=state?.benchmark&&state.xyz?
+ (mode==='joint'?'Joint angles · degrees':'Base frame · XYZ Euler angles')+'　/　Grip '+state.width+' mm　/　'+state.sim_time+' s':''
+}
+function enable(){
+ const running=!!(driving||state?.moving)
+ $('stop').hidden=!running
+ $('status').hidden=running||!online
+ $('status').textContent=names[state?.status]||$('motion').textContent
+
+
+ for(const el of $('tapStep').children)el.disabled=!online||busy||state?.moving||(state?.benchmark&&!active(state))
+ for(const el of document.querySelectorAll('.ctrl input,.ctrl button')){
+ if(!driving||el.tagName==='INPUT')el.disabled=!online||busy||state?.moving||(state?.benchmark&&!active(state))
+ }
+ for(let k of ['prev','next','reset','save','sync','fill','xyz','joint','step','openGrip','closeGrip','grip'])$(k).disabled=!online||busy||state?.moving
+ if(state?.benchmark){
+ for(let k of ['sync','fill','xyz','joint','step','openGrip','closeGrip','grip','completed','refused','save'])$(k).disabled=!online||busy||!active(state)
+ $('jump').disabled=!online||busy||state.moving
+ if(state.empty_attempt){
+  for(const k of ['save','prev','next','jump','reset','completed'])$(k).disabled=true
+ }
+ for(const k of ['save','prev','jump','jumpNo','reset'])$(k).hidden=!!state.require_outcome
+ $('next').hidden=!!state.require_outcome&&(state.auto||!state.saved||active(state))
+ $('auto').disabled=busy||!online
+}
+if(state){$('prev').disabled||=!(state.queue_position??state.index);$('next').disabled||=(state.queue_position??state.index)===(state.queue_count??state.count)-1}
+}
+let waitingSince=0
+function updateWaitClock(){
+ if(waitingSince) $('waitClock').textContent='Waiting '+Math.floor((performance.now()-waitingSince)/1000)+' s'
+}
+setInterval(updateWaitClock,1000)
+function showSceneStatus(s){
+ const waiting=s.status==='loading', failed=['load_error','runtime_error'].includes(s.status)
+ const box=$('sceneWait')
+ box.hidden=!waiting&&!failed
+ box.classList.toggle('failed',failed)
+ if(waiting){
+  if(!waitingSince||state?.index!==s.index)waitingSince=performance.now()
+  $('waitTitle').textContent='Loading scene '+(s.index+1)+' of '+s.count
+  $('waitNote').textContent='Preparing both cameras. Simulation time is paused.'
+  updateWaitClock()
+ }else{
+  waitingSince=0
+  $('waitClock').textContent=''
+  $('waitTitle').textContent=failed?names[s.status]:''
+  $('waitNote').textContent=failed?'Check the simulator log on the server.':''
+ }
+}
+function paint(s){
+ showSceneStatus(s)
+ if($('refusalDialog').open && refusalRev!==s.rev){
+  $('refusalDialog').close()
+  $('refusalReason').value=''
+ }
+ const changed=!state||state.index!==s.index||(!state.xyz&&s.xyz)||state.moving&&!s.moving
+ state=s
+ if(!s.xyz)origin=null
+ else if(relative()&&(!origin||origin.index!==s.index))zeroHere()
+ if(s.images)s.images.forEach((im,i)=>$('cam'+i).src='data:image/jpeg;base64,'+im)
+ $('net').textContent='Simulator online';$('net').style.color=''
+ const timer=$('simTime')
+ timer.hidden=!s.benchmark||!Number.isFinite(s.sim_time)
+ timer.textContent=timer.hidden?'':'Sim time '+s.sim_time.toFixed(3)+' s'
+ const stage=$('stageProgress')
+ const progress=s.benchmark&&s.stage_count>1?'Stage '+s.active_stage+'/'+s.stage_count:''
+ stage.hidden=!progress
+ if(stage.textContent!==progress)stage.textContent=progress
+ if(s.benchmark){
+ document.body.classList.add('bench')
+ $("bench").hidden=false; $("instrLabel").hidden=false
+ $('task_instruction').lang=s.language||''; $('task_instruction').textContent=s.task_instruction
+ $('goal').textContent=s.queue_count!==s.count?'Task #'+(s.index+1):''
+ $('num').textContent=(s.queue_position+1)+' / '+s.queue_count
+ $('auto').checked=s.auto
+ $('jumpNo').max=s.count
+ $('badge').textContent=names[s.status]+(s.delay==null?'':' · '+s.delay+' s until next task')
+ $('badge').style.color=['danger','collision','load_error','runtime_error'].includes(s.status)?'#ff8989':''
+ $('detail').textContent=s.detail||''
+ $('detail').title=$('detail').textContent
+ $('last').textContent=s.last?'Saved #'+(s.last.index+1)+' '+names[s.last.status]:''
+ $('hint').textContent='Simulation · Base frame'
+ $('net').textContent=s.xyz?'Simulator online':'Queue online'
+ if(changed){if(!s.xyz) {focusView(null);$('resolution').textContent=''} $('jumpNo').value=s.index+1;dirty=false;say('')}
+ if(!s.xyz){
+ for(let c of ['cam0','cam1'])$(c).removeAttribute('src')
+ for(let k of ['stats','angles','orientation','fields','steps','width'])$(k).textContent=''
+ $('motion').textContent=names[s.status];$('info').textContent=s.saved?'Record saved':'Waiting for simulator'
+ enable();return
+ }
+ $('motion').textContent=names[s.status]
+ $('steps').textContent='Commands · '+s.steps
+ const pose=s.eef_rpy_deg?poseReadings(s):s.xyz.map(mm)
+ $('stats').innerHTML=pose.map((v,i)=>'<div><small>'+['X / mm','Y / mm','Z / mm','Rx / °','Ry / °','Rz / °'][i]+'</small><b>'+v+'</b></div>').join('')
+ }else{
+ $('num').textContent='0'+(s.index+1)+' / 0'+s.count
+ $('task_instruction').textContent='Move the gripper center to the cyan target.'; $('hint').textContent='MuJoCo practice · Base frame · No physical robot or benchmark connected'
+ $('goal').textContent='Target XYZ '+s.goal.map(mm).join(' / ')+' mm · Tolerance 10 mm'
+ $('steps').textContent='Commands · '+s.steps
+ $('motion').textContent=s.moving?'Moving':s.success?'Reached':'Idle'
+ $('stats').innerHTML=[...s.xyz.map(mm),s.width,fmt(s.error)].map((v,i)=>'<div><small>'+['X','Y','Z','Grip','Distance'][i]+' / mm</small><b class="'+(i===4?'mint':'')+'">'+v+'</b></div>').join('')
+ }
+ showPoseUnits()
+ $('angles').innerHTML=s.joints.map((v,i)=>'<div><small>J'+(i+1)+'</small><code>'+fmt(v)+'°</code></div>').join('')
+ if(s.require_outcome&&!s.saved)$('info').textContent='Final state saves automatically when the task ends'
+ else if(!s.saved)$('info').innerHTML='Unsaved state<small>Pose, joint angles and both views</small>'
+ else if(s.benchmark)$('info').textContent='Saved · '+names[s.status]
+ else $('info').textContent='Saved · '+(s.success?'Reached':'Missed')+' · '+fmt(s.error)+' mm'
+ updateReadings();highlightAxis()
+ if(changed)setMode(mode);else if(refresh&&!s.moving)sync();if(!s.moving)refresh=false
+ enable()
+}
+async function poll(){
+ if(driving)return setTimeout(poll,100)
+ const generation=epoch
+ try{
+ const s=await (await fetch('/state?'+(state?.rev??-1),{signal:AbortSignal.timeout(35000)})).json()
+ if(generation===epoch){
+ const unchanged=online&&!refresh&&s.benchmark&&!s.images&&state?.rev===s.rev&&s.active_stage===state.active_stage&&s.sim_time===state.sim_time&&s.delay===state.delay&&s.auto===state.auto&&s.saved===state.saved&&s.detail===state.detail
+ online=true
+ if(!unchanged)paint(s)
+ }
+ }catch(e){if(generation!==epoch)return setTimeout(poll,100);online=false;$('net').textContent='Disconnected';$('net').style.color='#ff9494';enable()}
+ setTimeout(poll,state?.moving?10:180)
+}
+async function send(action,extra={}){
+ if(!state)return
+ busy=true;enable()
+ try{
+ let r=await (await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,rev:state.rev,...extra})})).json()
+ if(r.error){if(action==='move'&&eef())sync();say('Command rejected · '+r.error);return}
+ if(['auto','completed','refused'].includes(action))return
+ if(action==='save'){say('Saved to '+r.result);return}
+ refresh=true;dirty=false
+ say(action==='stop'?'Stopped':action==='move'?'Target sent':'Initial state loaded')
+ }catch(e){say('Connection failed. Check the simulator.')}finally{busy=false;enable()}
+}
+for(let k of ['xyz','joint'])$(k).onclick=()=>{
+ if(k!==mode)setMode(k)
+ say('')
+}
+for(let k of ['reset','prev','next','stop','save'])$(k).onclick=()=>{
+ if(!state)return
+ if(driving){release(true);return}
+ if(!state.benchmark&&['reset','prev','next'].includes(k)&&(dirty||state.steps&&!state.saved)&&!confirm('Discard the unsaved state and continue?'))return
+ send(k)
+}
+for(const button of $('tapStep').children)button.onclick=()=>{
+ delta=Number(button.textContent)
+ for(const other of $('tapStep').children)other.setAttribute('aria-pressed',String(other===button))
+ say('Step · '+delta+(eef()?' mm / °':mode==='joint'?'°':' mm'))
+}
+$('step').onclick=()=>{if(realtime()){speed=speed%3+1;showStep();return}showStep()}
+$('sync').onclick=()=>{
+ if(relative()){zeroHere();recent=null;say('Offsets reset · Robot pose unchanged')}
+ sync()
+}
+$('fill').onclick=()=>{fields(state.goal.map(mm));dirty=true;applyTarget()}
+$('grip').oninput=()=>{showGrip();say('Release to apply gripper width.')}
+$('grip').onchange=()=>{
+ if(!busy&&online&&!state.moving&&(!state.benchmark||active(state)))send('move',{mode:'joint',target:state.joints,width:+$('grip').value})
+}
+for(let k of ['openGrip','closeGrip'])$(k).onclick=()=>{$('grip').value=k==='openGrip'?80:0;$('grip').oninput();$('grip').onchange()}
+function applyTarget(event){
+ if(!online||busy||state.moving||state.benchmark&&!active(state))return
+ let inputs=[...document.querySelectorAll('.ctrl input')]
+ if(relative()){
+ const axis=inputs.indexOf(event?.target)
+ if(axis<0)return
+ const el=inputs[axis]
+ if(!el.checkValidity())return say(eef()?'Relative change must be within ±50 mm or ±14.32°.':'Joint limit exceeded.')
+ if(!Number(el.value))return say('No change')
+ if(mode==='joint'){
+ const target=state.joints.slice()
+ target[axis]+=Number(el.value)
+ return send('move',{mode:'joint',width:state.width,target})
+ }
+ const target=Array(6).fill(0)
+ target[axis]=axis<3?Number(el.value)/1000:Number(el.value)*Math.PI/180
+ return send('move',{mode:'eef',width:state.width,target})
+ }
+ if(inputs.some(i=>(!eef()&&!i.value)||!i.reportValidity()))return say('Enter valid numbers.')
+ let actual=valuesFor(state)
+ if(inputs.every((el,i)=>+el.value===+actual[i])&&+$('grip').value===state.width)
+   return say('Already at this target. Adjust a value first.')
+ const target=inputs.map((el,i)=>mode==='joint'?+el.value:i<3?+el.value/1000:+el.value*Math.PI/180)
+ send('move',{mode:controlMode(),width:+$('grip').value,target})
+}
+function focusView(cam){
+ $('cameras').classList.toggle('single',cam!==null)
+ for(let i of [0,1]){
+ const button=$('expand'+i)
+ $('cam'+i).closest('figure').hidden=cam!==null&&i!==cam
+ button.textContent=cam===i?'↙ Both views':'⛶ Expand'
+ button.setAttribute('aria-label',cam===i?'Show both views':'Expand '+$('cam'+i).alt)
+ }
+}
+for(let i of [0,1]){
+ $('expand'+i).onclick=()=>focusView($('cameras').classList.contains('single')?null:i)
+ $('cam'+i).onload=()=>{
+ const sizes=[0,1].map(n=>$('cam'+n).naturalWidth+' × '+$('cam'+n).naturalHeight)
+ $('resolution').textContent=sizes[0]===sizes[1]?sizes[0]+' per camera':sizes.join(' / ')
+ }
+}
+window.addEventListener('keydown',e=>{if(e.key==='Escape')focusView(null)})
+$('auto').onchange=()=>send('auto',{value:$('auto').checked})
+$('jump').onclick=()=>{
+ const index=Number($('jumpNo').value)-1
+ if(!Number.isInteger(index)||index<0||index>=state.count)return say('Enter a task number from 1 to '+state.count+'.')
+ if(index===state.index)return say('Already on task '+(index+1)+'. Use Reset to restart it.')
+ send('jump',{index})
+}
+let refusalRev=null
+$('completed').onclick=()=>send('completed')
+$('refused').onclick=()=>{
+ if(!state.supports_refusal_reason)return send('refused')
+ refusalRev=state.rev
+ $('refusalReason').value=''
+ $('refusalDialog').showModal()
+}
+$('cancelRefusal').onclick=()=>$('refusalDialog').close()
+$('refusalForm').onsubmit=e=>{
+ e.preventDefault()
+ if(busy||!online||state.rev!==refusalRev)return
+ const reason=$('refusalReason').value.trim()
+ $('refusalDialog').close()
+ send('refused',{rev:refusalRev,refusal_reason:reason})
+}
+// Keep room for both camera frames when window height or task text changes.
+function fitConsole(){
+ if($('cameras').classList.contains('single'))return
+ const scale=parseFloat(getComputedStyle(document.body).getPropertyValue('--fit'))
+ const panes=['header','nav','aside','section'].map(k=>document.querySelector(k).getBoundingClientRect().height/scale)
+ const occupied=panes[0]+panes[1]+(innerWidth<=760?panes[2]+panes[3]:Math.max(panes[2],panes[3]))+document.querySelector('#cameras .row').offsetHeight+52
+ const reserved=Math.min(innerHeight*.36,innerWidth*.23)
+ const next=Math.min(1,(innerHeight-reserved)/occupied)
+ if(next<scale-.01)document.body.style.setProperty('--fit',String(next))
+}
+function resetFit(){
+ document.body.style.setProperty('--fit','1')
+ fitConsole()
+}
+window.addEventListener('resize',resetFit)
+const resize=new ResizeObserver(fitConsole)
+for(const k of ['nav','aside','section'])resize.observe(document.querySelector(k))
+enable();poll()
+</script></html>

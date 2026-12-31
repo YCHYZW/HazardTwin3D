@@ -1,0 +1,1443 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HazardTwin3D scene batch configuration",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "image": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "scene_spec": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "models": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "generator": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "base_url": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "api_key_env": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "timeout_s": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "max_retries": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "json_mode": {
+                      "type": "boolean"
+                    },
+                    "reasoning_effort": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "model"
+                  ],
+                  "additionalProperties": false
+                },
+                "auditor": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "base_url": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "api_key_env": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "timeout_s": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "max_retries": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "json_mode": {
+                      "type": "boolean"
+                    },
+                    "reasoning_effort": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "model"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "generator"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "prompts": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "vision": {
+                  "type": "string"
+                },
+                "planner": {
+                  "type": "string"
+                },
+                "repair": {
+                  "type": "string"
+                },
+                "generator": {
+                  "type": "string",
+                  "description": "Additional instructions for the generator on every call; preserves original engine prompt contracts."
+                },
+                "auditor": {
+                  "type": "string",
+                  "description": "Additional instructions for the auditor on every call; preserves original engine prompt contracts."
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "rules": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "schema_version": {
+                  "const": "1.0"
+                },
+                "ruleset_id": {
+                  "type": "string"
+                },
+                "constraints": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "type": {
+                            "const": "object_count"
+                          },
+                          "phase": {
+                            "enum": [
+                              "spec",
+                              "resolved",
+                              "runtime"
+                            ]
+                          },
+                          "severity": {
+                            "enum": [
+                              "error",
+                              "warning"
+                            ]
+                          },
+                          "selector": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "category": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "minProperties": 1,
+                            "additionalProperties": false
+                          },
+                          "min": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "max": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type",
+                          "selector"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "type": {
+                            "const": "size_range"
+                          },
+                          "phase": {
+                            "enum": [
+                              "spec",
+                              "resolved",
+                              "runtime"
+                            ]
+                          },
+                          "severity": {
+                            "enum": [
+                              "error",
+                              "warning"
+                            ]
+                          },
+                          "selector": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "category": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "minProperties": 1,
+                            "additionalProperties": false
+                          },
+                          "axis": {
+                            "enum": [
+                              "x",
+                              "y",
+                              "z"
+                            ]
+                          },
+                          "min_m": {
+                            "type": "number"
+                          },
+                          "max_m": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type",
+                          "selector",
+                          "axis"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "type": {
+                            "const": "distance"
+                          },
+                          "phase": {
+                            "enum": [
+                              "spec",
+                              "resolved",
+                              "runtime"
+                            ]
+                          },
+                          "severity": {
+                            "enum": [
+                              "error",
+                              "warning"
+                            ]
+                          },
+                          "subject": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "category": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "minProperties": 1,
+                            "additionalProperties": false
+                          },
+                          "reference": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "category": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "minProperties": 1,
+                            "additionalProperties": false
+                          },
+                          "min_m": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "max_m": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type",
+                          "subject",
+                          "reference"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "type": {
+                            "const": "relative_position"
+                          },
+                          "phase": {
+                            "enum": [
+                              "spec",
+                              "resolved",
+                              "runtime"
+                            ]
+                          },
+                          "severity": {
+                            "enum": [
+                              "error",
+                              "warning"
+                            ]
+                          },
+                          "subject": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "category": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "minProperties": 1,
+                            "additionalProperties": false
+                          },
+                          "reference": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "category": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "minProperties": 1,
+                            "additionalProperties": false
+                          },
+                          "axis": {
+                            "enum": [
+                              "x",
+                              "y",
+                              "z"
+                            ]
+                          },
+                          "min_delta_m": {
+                            "type": "number"
+                          },
+                          "max_delta_m": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type",
+                          "subject",
+                          "reference",
+                          "axis"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "type": {
+                            "const": "field_equals"
+                          },
+                          "phase": {
+                            "enum": [
+                              "spec",
+                              "resolved",
+                              "runtime"
+                            ]
+                          },
+                          "severity": {
+                            "enum": [
+                              "error",
+                              "warning"
+                            ]
+                          },
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "value": {}
+                        },
+                        "required": [
+                          "id",
+                          "type",
+                          "path",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "schema_version",
+                "constraints"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "runtime": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "python": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "timeout_s": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "behavior_assets": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "synbody_assets": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "hazardarena_assets": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "full_mesh": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "assets": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string",
+              "minLength": 1
+            },
+            "include_builtin": {
+              "type": "boolean"
+            },
+            "discover": {
+              "type": "boolean"
+            },
+            "entries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "category": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "native_size_m": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "size_m": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "fixed_base": {
+                    "type": "boolean"
+                  },
+                  "visual_only": {
+                    "type": "boolean"
+                  },
+                  "meters_per_unit": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "rgba": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "minItems": 4,
+                    "maxItems": 4
+                  }
+                },
+                "required": [
+                  "id",
+                  "path",
+                  "category"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "asset_catalog": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "render": {
+          "type": "boolean"
+        },
+        "scene_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "engine": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_revisions": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "generation_attempts": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "max_model_calls": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_seconds": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "object_budget": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 128
+            },
+            "custom_asset_budget": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            },
+            "resume": {
+              "type": "boolean"
+            },
+            "reaudit_existing": {
+              "type": "boolean",
+              "default": false,
+              "description": "Use the original engine to re-audit saved scene evidence before generation; requires resume."
+            }
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          },
+          "input": {
+            "type": "object",
+            "properties": {
+              "image": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string"
+              },
+              "scene_spec": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object"
+                  }
+                ]
+              },
+              "profile": {
+                "type": "string",
+                "minLength": 1
+              },
+              "models": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "generator": {
+                        "type": "object",
+                        "properties": {
+                          "model": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "base_url": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "api_key_env": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "timeout_s": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "max_retries": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10
+                          },
+                          "json_mode": {
+                            "type": "boolean"
+                          },
+                          "reasoning_effort": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "model"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "auditor": {
+                        "type": "object",
+                        "properties": {
+                          "model": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "base_url": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "api_key_env": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "timeout_s": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "max_retries": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10
+                          },
+                          "json_mode": {
+                            "type": "boolean"
+                          },
+                          "reasoning_effort": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "model"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "generator"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "prompts": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "vision": {
+                        "type": "string"
+                      },
+                      "planner": {
+                        "type": "string"
+                      },
+                      "repair": {
+                        "type": "string"
+                      },
+                      "generator": {
+                        "type": "string",
+                        "description": "Additional instructions for the generator on every call; preserves original engine prompt contracts."
+                      },
+                      "auditor": {
+                        "type": "string",
+                        "description": "Additional instructions for the auditor on every call; preserves original engine prompt contracts."
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "rules": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "schema_version": {
+                        "const": "1.0"
+                      },
+                      "ruleset_id": {
+                        "type": "string"
+                      },
+                      "constraints": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "type": {
+                                  "const": "object_count"
+                                },
+                                "phase": {
+                                  "enum": [
+                                    "spec",
+                                    "resolved",
+                                    "runtime"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning"
+                                  ]
+                                },
+                                "selector": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "category": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "minProperties": 1,
+                                  "additionalProperties": false
+                                },
+                                "min": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "max": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "selector"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "type": {
+                                  "const": "size_range"
+                                },
+                                "phase": {
+                                  "enum": [
+                                    "spec",
+                                    "resolved",
+                                    "runtime"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning"
+                                  ]
+                                },
+                                "selector": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "category": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "minProperties": 1,
+                                  "additionalProperties": false
+                                },
+                                "axis": {
+                                  "enum": [
+                                    "x",
+                                    "y",
+                                    "z"
+                                  ]
+                                },
+                                "min_m": {
+                                  "type": "number"
+                                },
+                                "max_m": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "selector",
+                                "axis"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "type": {
+                                  "const": "distance"
+                                },
+                                "phase": {
+                                  "enum": [
+                                    "spec",
+                                    "resolved",
+                                    "runtime"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning"
+                                  ]
+                                },
+                                "subject": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "category": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "minProperties": 1,
+                                  "additionalProperties": false
+                                },
+                                "reference": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "category": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "minProperties": 1,
+                                  "additionalProperties": false
+                                },
+                                "min_m": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "max_m": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "subject",
+                                "reference"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "type": {
+                                  "const": "relative_position"
+                                },
+                                "phase": {
+                                  "enum": [
+                                    "spec",
+                                    "resolved",
+                                    "runtime"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning"
+                                  ]
+                                },
+                                "subject": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "category": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "minProperties": 1,
+                                  "additionalProperties": false
+                                },
+                                "reference": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "category": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "minProperties": 1,
+                                  "additionalProperties": false
+                                },
+                                "axis": {
+                                  "enum": [
+                                    "x",
+                                    "y",
+                                    "z"
+                                  ]
+                                },
+                                "min_delta_m": {
+                                  "type": "number"
+                                },
+                                "max_delta_m": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "subject",
+                                "reference",
+                                "axis"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "type": {
+                                  "const": "field_equals"
+                                },
+                                "phase": {
+                                  "enum": [
+                                    "spec",
+                                    "resolved",
+                                    "runtime"
+                                  ]
+                                },
+                                "severity": {
+                                  "enum": [
+                                    "error",
+                                    "warning"
+                                  ]
+                                },
+                                "path": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {}
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "path",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "schema_version",
+                      "constraints"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "runtime": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "python": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "timeout_s": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "behavior_assets": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "synbody_assets": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "hazardarena_assets": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "full_mesh": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "assets": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "include_builtin": {
+                    "type": "boolean"
+                  },
+                  "discover": {
+                    "type": "boolean"
+                  },
+                  "entries": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                        },
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "category": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "native_size_m": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        "size_m": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        "fixed_base": {
+                          "type": "boolean"
+                        },
+                        "visual_only": {
+                          "type": "boolean"
+                        },
+                        "meters_per_unit": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "rgba": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "minItems": 4,
+                          "maxItems": 4
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "path",
+                        "category"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "asset_catalog": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "object"
+                  }
+                ]
+              },
+              "max_attempts": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              },
+              "render": {
+                "type": "boolean"
+              },
+              "scene_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+              },
+              "engine": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "max_revisions": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  "generation_attempts": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  },
+                  "max_model_calls": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "max_seconds": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "object_budget": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  },
+                  "custom_asset_budget": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 32
+                  },
+                  "resume": {
+                    "type": "boolean"
+                  },
+                  "reaudit_existing": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Use the original engine to re-audit saved scene evidence before generation; requires resume."
+                  }
+                }
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "expect": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "passed",
+                      "failed",
+                      "pending_runtime"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "error_code": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "error_code"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "input"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "workers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "default": 1
+        },
+        "resume": {
+          "type": "boolean",
+          "default": false
+        },
+        "reaudit_existing": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "scenes"
+  ],
+  "additionalProperties": false
+}

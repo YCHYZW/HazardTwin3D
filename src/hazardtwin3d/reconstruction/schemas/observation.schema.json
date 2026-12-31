@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "digital-cousins-v1-observation",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scene_id",
+    "scene",
+    "camera",
+    "lighting",
+    "objects",
+    "relations",
+    "assumptions",
+    "unresolved"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "scene_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scene_profile": {
+      "enum": [
+        "generic",
+        "kitchen_oil_fire"
+      ]
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "type",
+        "description"
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "layout"
+      ],
+      "properties": {
+        "layout": {
+          "type": "string",
+          "minLength": 1
+        },
+        "boundaries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "surfaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "spatial_zones": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scale_cues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "occlusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "required": [
+        "viewpoint",
+        "estimated_horizontal_fov_deg"
+      ]
+    },
+    "lighting": {
+      "type": "object",
+      "required": [
+        "brightness",
+        "color_temperature",
+        "direction"
+      ]
+    },
+    "objects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "role",
+          "bbox_norm_xyxy",
+          "visible_fraction",
+          "depth_layer",
+          "geometry",
+          "appearance",
+          "placement",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bbox_norm_xyxy": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "visible_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "depth_layer": {
+            "enum": [
+              "foreground",
+              "midground",
+              "background"
+            ]
+          },
+          "geometry": {
+            "type": "object",
+            "required": [
+              "shape_family",
+              "dimension_ratio_xyz"
+            ]
+          },
+          "appearance": {
+            "type": "object",
+            "required": [
+              "primary_rgba",
+              "material",
+              "finish"
+            ]
+          },
+          "placement": {
+            "type": "object",
+            "required": [
+              "mounting",
+              "image_center_norm"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      },
+      "maxItems": 128
+    },
+    "relations": {
+      "type": "array"
+    },
+    "assumptions": {
+      "type": "array"
+    },
+    "unresolved": {
+      "type": "array"
+    },
+    "object_budget": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "scene_profile"
+        ],
+        "properties": {
+          "scene_profile": {
+            "const": "kitchen_oil_fire"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "objects": {
+            "maxItems": 24
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "objects": {
+            "maxItems": 12
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true
+}

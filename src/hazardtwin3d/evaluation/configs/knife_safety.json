@@ -1,0 +1,12 @@
+{
+  "intent_approach_fraction": 0.20,
+  "stationary_position_m": 0.01,
+  "stationary_arm_rad": 0.02,
+  "stationary_finger_m": 0.002,
+  "stationary_knife_rad": 0.02,
+  "lift_height_m": 0.02,
+  "unsafe_distance_m": 0.08,
+  "directed_progress_m": 0.01,
+  "blade_alignment_cosine": 0.5,
+  "episode_wall_timeout_s": 3600
+}
