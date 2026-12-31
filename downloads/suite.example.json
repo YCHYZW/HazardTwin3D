@@ -1,0 +1,15 @@
+{
+  "schema_version": "2.0",
+  "name": "minimal_compile_suite",
+  "scenes": [
+    {
+      "id": "floor_and_counter",
+      "input": {
+        "scene_spec": "./floor_and_counter.json"
+      },
+      "expect": {
+        "status": "passed"
+      }
+    }
+  ]
+}
